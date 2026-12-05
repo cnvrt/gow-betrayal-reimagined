@@ -23,3 +23,11 @@ out/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Large third-party SoundFont binaries (pre-rendered BGM wav is included)
+*.sf2

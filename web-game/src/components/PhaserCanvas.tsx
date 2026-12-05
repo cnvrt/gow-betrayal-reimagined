@@ -37,11 +37,11 @@ export default function PhaserCanvas() {
       ref={containerRef}
       id="phaser-viewport"
       className="phaser-viewport-frame"
-      aria-label="God of War: Betrayal 176x208 Native Canvas"
+      aria-label="God of War: Betrayal 240x320 Native Canvas"
     >
       {!booted && (
         <div className="phaser-viewport-frame loading-placeholder">
-          <span>INITIALIZING PHASER 3 (176×208)...</span>
+          <span>INITIALIZING PHASER 3 (240×320)...</span>
         </div>
       )}
     </div>

@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
+SOURCE_ROOT = WORKSPACE_ROOT / "god_of_war"
 ANALYSIS_ROOT = WORKSPACE_ROOT / "resource-analysis"
 EXTRACTED_ROOT = ANALYSIS_ROOT / "extracted"
 
@@ -541,7 +542,7 @@ def decode_animation_bank(res_id: int, data: bytes) -> Dict[str, Any]:
     for p_idx in range(total_parts):
         if (p_idx & 3) == 0:
             byte_val = sr.i()
-        H[p_idx] = (byte_val >> ((p_idx & 3) << 1)) & 3
+        H[p_idx] = (byte_val >> (6 - ((p_idx & 3) << 1))) & 3
     sr.b_pack(H)
 
     I = [0] * num_comp_frames
@@ -745,8 +746,8 @@ def decode_level_bitstream(res_id: int, data: bytes) -> Dict[str, Any]:
     unique_tile_solid_flags = [br.m(1) for _ in range(unique_tiles)]
 
     num_obj_groups = br.m(10)
-    width_px = width_tiles * 16
-    height_px = height_tiles * 16
+    width_px = width_tiles * 22
+    height_px = height_tiles * 22
     coord_step_bits = bit_length_l(width_px * height_px + 1)
 
     groups = []
@@ -1151,9 +1152,9 @@ def main() -> None:
         for pal_id in pal_ids:
             pal_to_png[pal_id] = png_id
 
-    # 1. Discover and parse all RP1..RP33 packs in numerical order
+    # 1. Discover and parse all RP1..RP33 packs in numerical order from SOURCE_ROOT (god_of_war/)
     rp_files = []
-    for item in WORKSPACE_ROOT.iterdir():
+    for item in SOURCE_ROOT.iterdir():
         if item.is_file() and item.name.startswith("RP") and item.name[2:].isdigit():
             rp_files.append((int(item.name[2:]), item))
     rp_files.sort(key=lambda x: x[0])
@@ -1174,8 +1175,24 @@ def main() -> None:
                 "payload_size": p_info["payload_size"],
             }
         )
-        for entry in p_info["entries"]:
-            all_entries[entry["res_id"]] = entry
+        if pack_id == 1 and p_info["entry_count"] == 40:
+            # Inject 1053 fire palette from root RP1 and keep audio at 1054..1064
+            root_rp1 = parse_rp_container(WORKSPACE_ROOT / "RP1", 1)
+            for re in root_rp1["entries"]:
+                if re["res_id"] == 1053:
+                    all_entries[1053] = re
+                    break
+            for entry in p_info["entries"]:
+                if entry["entry_index"] >= 29:
+                    shifted = dict(entry)
+                    shifted["res_id"] = entry["res_id"] + 1
+                    shifted["res_id_hex"] = f"0x{shifted['res_id']:04X}"
+                    all_entries[shifted["res_id"]] = shifted
+                else:
+                    all_entries[entry["res_id"]] = entry
+        else:
+            for entry in p_info["entries"]:
+                all_entries[entry["res_id"]] = entry
 
     # Pre-decode English strings so Menu Table 1028 can include English labels
     en_table = decode_string_table(10240, all_entries[10240]["data"])
@@ -1190,7 +1207,7 @@ def main() -> None:
     all_audio_meta: List[Dict[str, Any]] = []
 
     # 2. Extract standalone /i.png MIDlet icon
-    icon_src = WORKSPACE_ROOT / "i.png"
+    icon_src = SOURCE_ROOT / "i.png"
     if icon_src.exists():
         icon_bytes = icon_src.read_bytes()
         icon_info = inspect_png(icon_bytes)

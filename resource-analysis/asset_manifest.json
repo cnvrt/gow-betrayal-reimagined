@@ -4,88 +4,88 @@
   "total_rp_entries": 197,
   "standalone_root_assets": 1,
   "total_manifest_items": 198,
-  "total_uncompressed_rp_payload_bytes": 847455,
+  "total_uncompressed_rp_payload_bytes": 936306,
   "packs": [
     {
       "pack_id": 1,
       "pack_name": "RP1",
-      "file_size": 332738,
+      "file_size": 357187,
       "header_flags": 65,
       "size_width_bytes": 4,
-      "entry_count": 41,
-      "payload_size": 332526
+      "entry_count": 40,
+      "payload_size": 356980
     },
     {
       "pack_id": 2,
       "pack_name": "RP2",
-      "file_size": 35885,
+      "file_size": 46733,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 23,
-      "payload_size": 35809
+      "payload_size": 46657
     },
     {
       "pack_id": 3,
       "pack_name": "RP3",
-      "file_size": 35468,
+      "file_size": 47611,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 18,
-      "payload_size": 35407
+      "payload_size": 47550
     },
     {
       "pack_id": 4,
       "pack_name": "RP4",
-      "file_size": 18344,
+      "file_size": 19966,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 18319
+      "payload_size": 19941
     },
     {
       "pack_id": 5,
       "pack_name": "RP5",
-      "file_size": 22232,
+      "file_size": 26467,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 25,
-      "payload_size": 22150
+      "payload_size": 26385
     },
     {
       "pack_id": 6,
       "pack_name": "RP6",
-      "file_size": 18140,
+      "file_size": 24230,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 12,
-      "payload_size": 18097
+      "payload_size": 24187
     },
     {
       "pack_id": 7,
       "pack_name": "RP7",
-      "file_size": 8475,
+      "file_size": 8824,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 13,
-      "payload_size": 8429
+      "payload_size": 8778
     },
     {
       "pack_id": 8,
       "pack_name": "RP8",
-      "file_size": 10775,
+      "file_size": 16211,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 3,
-      "payload_size": 10759
+      "payload_size": 16195
     },
     {
       "pack_id": 9,
       "pack_name": "RP9",
-      "file_size": 16932,
+      "file_size": 18240,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 2,
-      "payload_size": 16919
+      "payload_size": 18227
     },
     {
       "pack_id": 10,
@@ -108,146 +108,146 @@
     {
       "pack_id": 13,
       "pack_name": "RP13",
-      "file_size": 26242,
+      "file_size": 30131,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 26217
+      "payload_size": 30106
     },
     {
       "pack_id": 14,
       "pack_name": "RP14",
-      "file_size": 15438,
+      "file_size": 17893,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 3,
-      "payload_size": 15422
+      "payload_size": 17877
     },
     {
       "pack_id": 15,
       "pack_name": "RP15",
-      "file_size": 24585,
+      "file_size": 28303,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 24560
+      "payload_size": 28278
     },
     {
       "pack_id": 16,
       "pack_name": "RP16",
-      "file_size": 9953,
+      "file_size": 11645,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 9928
+      "payload_size": 11620
     },
     {
       "pack_id": 17,
       "pack_name": "RP17",
-      "file_size": 20280,
+      "file_size": 22576,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 20255
+      "payload_size": 22551
     },
     {
       "pack_id": 18,
       "pack_name": "RP18",
-      "file_size": 14996,
+      "file_size": 17511,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 14971
+      "payload_size": 17486
     },
     {
       "pack_id": 19,
       "pack_name": "RP19",
-      "file_size": 13169,
+      "file_size": 13297,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 13159
+      "payload_size": 13287
     },
     {
       "pack_id": 20,
       "pack_name": "RP20",
-      "file_size": 10548,
+      "file_size": 10677,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 10538
+      "payload_size": 10667
     },
     {
       "pack_id": 21,
       "pack_name": "RP21",
-      "file_size": 11359,
+      "file_size": 11501,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 11349
+      "payload_size": 11491
     },
     {
       "pack_id": 22,
       "pack_name": "RP22",
-      "file_size": 8355,
+      "file_size": 8450,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 8345
+      "payload_size": 8440
     },
     {
       "pack_id": 23,
       "pack_name": "RP23",
-      "file_size": 10851,
+      "file_size": 10977,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 10841
+      "payload_size": 10967
     },
     {
       "pack_id": 24,
       "pack_name": "RP24",
-      "file_size": 13583,
+      "file_size": 13604,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 13573
+      "payload_size": 13594
     },
     {
       "pack_id": 25,
       "pack_name": "RP25",
-      "file_size": 11334,
+      "file_size": 11447,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 11324
+      "payload_size": 11437
     },
     {
       "pack_id": 26,
       "pack_name": "RP26",
-      "file_size": 9097,
+      "file_size": 9237,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 9087
+      "payload_size": 9227
     },
     {
       "pack_id": 27,
       "pack_name": "RP27",
-      "file_size": 5142,
+      "file_size": 5202,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 1,
-      "payload_size": 5132
+      "payload_size": 5192
     },
     {
       "pack_id": 28,
       "pack_name": "RP28",
-      "file_size": 68671,
+      "file_size": 73518,
       "header_flags": 64,
       "size_width_bytes": 2,
       "entry_count": 6,
-      "payload_size": 68646
+      "payload_size": 73493
     },
     {
       "pack_id": 29,
@@ -328,13 +328,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 6438,
+      "original_size": 16350,
       "raw_path": "extracted/raw/RP1/res_1025_entry_01_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_1025.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 5 anims, 19 compFrames, 1425 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 5 anims, 20 compFrames, 3474 parts, 0 hitboxes"
     },
     {
       "res_id": 1026,
@@ -436,7 +436,7 @@
         "extracted/fonts/font_1031.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Bitmap Font -> PNG 1043 (150 glyphs, height=12px)"
+      "notes": "Bitmap Font -> PNG 1043 (150 glyphs, height=15px)"
     },
     {
       "res_id": 1032,
@@ -453,7 +453,7 @@
         "extracted/fonts/font_1032.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Bitmap Font -> PNG 1044 (127 glyphs, height=15px)"
+      "notes": "Bitmap Font -> PNG 1044 (127 glyphs, height=17px)"
     },
     {
       "res_id": 1033,
@@ -464,13 +464,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 619,
+      "original_size": 680,
       "raw_path": "extracted/raw/RP1/res_1033_entry_09_type_254.bin",
       "extracted_paths": [
         "extracted/fonts/font_1033.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Bitmap Font -> PNG 1045 (61 glyphs, height=14px)"
+      "notes": "Bitmap Font -> PNG 1045 (61 glyphs, height=16px)"
     },
     {
       "res_id": 1034,
@@ -515,13 +515,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 429,
+      "original_size": 729,
       "raw_path": "extracted/raw/RP1/res_1036_entry_12_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_1036.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 1048 (60 slices, flags=0x87A4)"
+      "notes": "Sprite Slice Table -> PNG 1048 (90 slices, flags=0x8744)"
     },
     {
       "res_id": 1037,
@@ -600,13 +600,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 198,
+      "original_size": 172,
       "raw_path": "extracted/raw/RP1/res_1041_entry_17_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1041_ui_menu_border.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 5x20 (16 colors, 0 palette swaps)"
+      "notes": "PNG 18x17 (5 colors, 0 palette swaps)"
     },
     {
       "res_id": 1042,
@@ -617,13 +617,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 543,
+      "original_size": 215,
       "raw_path": "extracted/raw/RP1/res_1042_entry_18_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1042_ui_frame_ornament.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 18x18 (95 colors, 0 palette swaps)"
+      "notes": "PNG 25x25 (8 colors, 0 palette swaps)"
     },
     {
       "res_id": 1043,
@@ -634,13 +634,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 3268,
+      "original_size": 4690,
       "raw_path": "extracted/raw/RP1/res_1043_entry_19_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1043_font_0_primary_ui.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 141x52 (32 colors, 0 palette swaps)"
+      "notes": "PNG 113x105 (32 colors, 0 palette swaps)"
     },
     {
       "res_id": 1044,
@@ -651,13 +651,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2604,
+      "original_size": 3777,
       "raw_path": "extracted/raw/RP1/res_1044_entry_20_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1044_font_1_menu_title.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 84x107 (9 colors, 0 palette swaps)"
+      "notes": "PNG 101x149 (9 colors, 0 palette swaps)"
     },
     {
       "res_id": 1045,
@@ -668,13 +668,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2517,
+      "original_size": 3276,
       "raw_path": "extracted/raw/RP1/res_1045_entry_21_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1045_font_2_hud_numbers.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 67x83 (32 colors, 0 palette swaps)"
+      "notes": "PNG 361x23 (32 colors, 0 palette swaps)"
     },
     {
       "res_id": 1046,
@@ -685,13 +685,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 399,
+      "original_size": 646,
       "raw_path": "extracted/raw/RP1/res_1046_entry_22_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1046_hud_qte_arrows.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 14x28 (30 colors, 0 palette swaps)"
+      "notes": "PNG 64x17 (31 colors, 0 palette swaps)"
     },
     {
       "res_id": 1047,
@@ -702,13 +702,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2652,
+      "original_size": 3944,
       "raw_path": "extracted/raw/RP1/res_1047_entry_23_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1047_hud_portraits_and_weapon_icons.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 23x91 (256 colors, 0 palette swaps)"
+      "notes": "PNG 32x127 (256 colors, 0 palette swaps)"
     },
     {
       "res_id": 1048,
@@ -719,13 +719,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 5322,
+      "original_size": 7916,
       "raw_path": "extracted/raw/RP1/res_1048_entry_24_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1048_ui_main_menu_logo.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 133x110 (41 colors, 0 palette swaps)"
+      "notes": "PNG 271x82 (41 colors, 0 palette swaps)"
     },
     {
       "res_id": 1049,
@@ -736,13 +736,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2437,
+      "original_size": 3391,
       "raw_path": "extracted/raw/RP1/res_1049_entry_25_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1049_hud_blade_emblem.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 109x70 (41 colors, 0 palette swaps)"
+      "notes": "PNG 139x92 (41 colors, 0 palette swaps)"
     },
     {
       "res_id": 1050,
@@ -753,13 +753,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 1519,
+      "original_size": 2782,
       "raw_path": "extracted/raw/RP1/res_1050_entry_26_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1050_ui_powerup_bars_and_orbs.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 88x41 (16 colors, 0 palette swaps)"
+      "notes": "PNG 122x62 (16 colors, 0 palette swaps)"
     },
     {
       "res_id": 1051,
@@ -770,13 +770,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 7084,
+      "original_size": 12200,
       "raw_path": "extracted/raw/RP1/res_1051_entry_27_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1051_ui_stone_plaque_banner.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 266x75 (96 colors, 0 palette swaps)"
+      "notes": "PNG 365x117 (96 colors, 0 palette swaps)"
     },
     {
       "res_id": 1052,
@@ -787,13 +787,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 933,
+      "original_size": 1416,
       "raw_path": "extracted/raw/RP1/res_1052_entry_28_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/1052_hud_animated_prompts.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 82x21 (32 colors, 0 palette swaps)"
+      "notes": "PNG 98x36 (32 colors, 0 palette swaps)"
     },
     {
       "res_id": 1053,
@@ -817,12 +817,12 @@
       "res_id_hex": "0x041E",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 30,
+      "entry_index": 29,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 41700,
-      "raw_path": "extracted/raw/RP1/res_1054_entry_30_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1054_entry_29_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1054_sfx_01_blade_slash_1.wav"
       ],
@@ -834,12 +834,12 @@
       "res_id_hex": "0x041F",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 31,
+      "entry_index": 30,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 41568,
-      "raw_path": "extracted/raw/RP1/res_1055_entry_31_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1055_entry_30_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1055_sfx_02_blade_slash_2.wav"
       ],
@@ -851,12 +851,12 @@
       "res_id_hex": "0x0420",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 32,
+      "entry_index": 31,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 41568,
-      "raw_path": "extracted/raw/RP1/res_1056_entry_32_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1056_entry_31_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1056_sfx_03_heavy_impact.wav"
       ],
@@ -868,12 +868,12 @@
       "res_id_hex": "0x0421",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 33,
+      "entry_index": 32,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 41568,
-      "raw_path": "extracted/raw/RP1/res_1057_entry_33_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1057_entry_32_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1057_sfx_04_flesh_hit.wav"
       ],
@@ -885,12 +885,12 @@
       "res_id_hex": "0x0422",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 34,
+      "entry_index": 33,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 6896,
-      "raw_path": "extracted/raw/RP1/res_1058_entry_34_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1058_entry_33_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1058_sfx_05_damage_grunt.wav"
       ],
@@ -902,12 +902,12 @@
       "res_id_hex": "0x0423",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 35,
+      "entry_index": 34,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 6498,
-      "raw_path": "extracted/raw/RP1/res_1059_entry_35_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1059_entry_34_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1059_sfx_06_magic_orb_pickup.wav"
       ],
@@ -919,12 +919,12 @@
       "res_id_hex": "0x0424",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 36,
+      "entry_index": 35,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 2586,
-      "raw_path": "extracted/raw/RP1/res_1060_entry_36_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1060_entry_35_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1060_sfx_07_menu_cursor_tick.wav"
       ],
@@ -936,12 +936,12 @@
       "res_id_hex": "0x0425",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 37,
+      "entry_index": 36,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 3056,
-      "raw_path": "extracted/raw/RP1/res_1061_entry_37_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1061_entry_36_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1061_sfx_08_menu_confirm_block.wav"
       ],
@@ -953,12 +953,12 @@
       "res_id_hex": "0x0426",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 38,
+      "entry_index": 37,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 70672,
-      "raw_path": "extracted/raw/RP1/res_1062_entry_38_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1062_entry_37_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1062_sfx_09_qte_finisher_fanfare.wav"
       ],
@@ -970,12 +970,12 @@
       "res_id_hex": "0x0427",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 39,
+      "entry_index": 38,
       "type_u8": 0,
       "type_i8": 0,
       "type_name": "MIDI_AUDIO",
       "original_size": 6274,
-      "raw_path": "extracted/raw/RP1/res_1063_entry_39_type_0.bin",
+      "raw_path": "extracted/raw/RP1/res_1063_entry_38_type_0.bin",
       "extracted_paths": [
         "extracted/audio/midi/1063_music_00_title_theme.mid"
       ],
@@ -987,12 +987,12 @@
       "res_id_hex": "0x0428",
       "pack": "RP1",
       "pack_id": 1,
-      "entry_index": 40,
+      "entry_index": 39,
       "type_u8": 1,
       "type_i8": 1,
       "type_name": "WAV_AUDIO",
       "original_size": 28226,
-      "raw_path": "extracted/raw/RP1/res_1064_entry_40_type_1.bin",
+      "raw_path": "extracted/raw/RP1/res_1064_entry_39_type_1.bin",
       "extracted_paths": [
         "extracted/audio/wav/1064_sfx_10_level_intro_horn.wav"
       ],
@@ -1008,7 +1008,7 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 496,
+      "original_size": 502,
       "raw_path": "extracted/raw/RP2/res_2048_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_2048.json"
@@ -1025,13 +1025,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 9903,
+      "original_size": 9904,
       "raw_path": "extracted/raw/RP2/res_2049_entry_01_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_2049.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 40 anims, 63 compFrames, 2677 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 40 anims, 63 compFrames, 2670 parts, 0 hitboxes"
     },
     {
       "res_id": 2050,
@@ -1127,7 +1127,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 1647,
+      "original_size": 2690,
       "raw_path": "extracted/raw/RP2/res_2055_entry_07_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/2055_props_platforms_and_beams_default.png",
@@ -1136,7 +1136,7 @@
         "extracted/images/spritesheets/2055_props_platforms_and_beams_pal2_2061.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 55x59 (32 colors, 3 palette swaps)"
+      "notes": "PNG 64x101 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 2056,
@@ -1147,7 +1147,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 1555,
+      "original_size": 2406,
       "raw_path": "extracted/raw/RP2/res_2056_entry_08_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/2056_props_doors_gates_bridges_default.png",
@@ -1156,7 +1156,7 @@
         "extracted/images/spritesheets/2056_props_doors_gates_bridges_pal2_2064.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 39x169 (16 colors, 3 palette swaps)"
+      "notes": "PNG 55x239 (16 colors, 3 palette swaps)"
     },
     {
       "res_id": 2057,
@@ -1167,7 +1167,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 482,
+      "original_size": 803,
       "raw_path": "extracted/raw/RP2/res_2057_entry_09_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/2057_props_levers_and_ropes_default.png",
@@ -1176,7 +1176,7 @@
         "extracted/images/spritesheets/2057_props_levers_and_ropes_pal2_2067.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 26x35 (12 colors, 3 palette swaps)"
+      "notes": "PNG 32x61 (12 colors, 3 palette swaps)"
     },
     {
       "res_id": 2058,
@@ -1187,7 +1187,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 17075,
+      "original_size": 25701,
       "raw_path": "extracted/raw/RP2/res_2058_entry_10_type_253.bin",
       "extracted_paths": [
         "extracted/images/tilesets/2058_tileset_master_16x16_default.png",
@@ -1196,7 +1196,7 @@
         "extracted/images/tilesets/2058_tileset_master_16x16_pal2_2070.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 128x256 (256 colors, 3 palette swaps)"
+      "notes": "PNG 176x352 (256 colors, 3 palette swaps)"
     },
     {
       "res_id": 2059,
@@ -1411,13 +1411,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 1630,
+      "original_size": 1626,
       "raw_path": "extracted/raw/RP3/res_3072_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_3072.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 37 anims, 21 compFrames, 410 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 37 anims, 21 compFrames, 405 parts, 0 hitboxes"
     },
     {
       "res_id": 3073,
@@ -1428,13 +1428,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 6270,
+      "original_size": 6040,
       "raw_path": "extracted/raw/RP3/res_3073_entry_01_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_3073.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 235 anims, 221 compFrames, 1313 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 235 anims, 211 compFrames, 1201 parts, 0 hitboxes"
     },
     {
       "res_id": 3074,
@@ -1445,7 +1445,7 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 3590,
+      "original_size": 3730,
       "raw_path": "extracted/raw/RP3/res_3074_entry_02_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_3074.json"
@@ -1462,13 +1462,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 243,
+      "original_size": 275,
       "raw_path": "extracted/raw/RP3/res_3075_entry_03_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_3075.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 3078 (39 slices, flags=0x07E4)"
+      "notes": "Sprite Slice Table -> PNG 3078 (38 slices, flags=0x07C4)"
     },
     {
       "res_id": 3076,
@@ -1479,13 +1479,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 2025,
+      "original_size": 1971,
       "raw_path": "extracted/raw/RP3/res_3076_entry_04_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_3076.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 3079 (224 slices, flags=0x0704)"
+      "notes": "Sprite Slice Table -> PNG 3079 (218 slices, flags=0x0704)"
     },
     {
       "res_id": 3077,
@@ -1496,13 +1496,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 441,
+      "original_size": 495,
       "raw_path": "extracted/raw/RP3/res_3077_entry_05_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_3077.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 3080 (54 slices, flags=0x0784)"
+      "notes": "Sprite Slice Table -> PNG 3080 (54 slices, flags=0x0684)"
     },
     {
       "res_id": 3078,
@@ -1513,7 +1513,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2182,
+      "original_size": 3329,
       "raw_path": "extracted/raw/RP3/res_3078_entry_06_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/3078_props_interactive_objects_default.png",
@@ -1522,7 +1522,7 @@
         "extracted/images/spritesheets/3078_props_interactive_objects_pal2_3083.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 51x109 (32 colors, 3 palette swaps)"
+      "notes": "PNG 96x117 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 3079,
@@ -1533,7 +1533,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 15571,
+      "original_size": 25275,
       "raw_path": "extracted/raw/RP3/res_3079_entry_07_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/3079_stamps_environment_bg_fg_default.png",
@@ -1542,7 +1542,7 @@
         "extracted/images/spritesheets/3079_stamps_environment_bg_fg_pal2_3086.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 299x112 (64 colors, 3 palette swaps)"
+      "notes": "PNG 499x133 (64 colors, 3 palette swaps)"
     },
     {
       "res_id": 3080,
@@ -1553,7 +1553,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2213,
+      "original_size": 3567,
       "raw_path": "extracted/raw/RP3/res_3080_entry_08_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/3080_props_torches_and_hazards_default.png",
@@ -1562,7 +1562,7 @@
         "extracted/images/spritesheets/3080_props_torches_and_hazards_pal2_3089.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 57x108 (38 colors, 3 palette swaps)"
+      "notes": "PNG 56x265 (38 colors, 3 palette swaps)"
     },
     {
       "res_id": 3081,
@@ -1726,13 +1726,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 15297,
+      "original_size": 15290,
       "raw_path": "extracted/raw/RP4/res_4096_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_4096.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 28 anims, 189 compFrames, 3714 parts, 336 hitboxes"
+      "notes": "AnimBank v3: 28 anims, 189 compFrames, 3712 parts, 336 hitboxes"
     },
     {
       "res_id": 4097,
@@ -1760,7 +1760,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2062,
+      "original_size": 3691,
       "raw_path": "extracted/raw/RP4/res_4098_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/4098_char_spartan_and_basic_soldier_default.png",
@@ -1769,7 +1769,7 @@
         "extracted/images/spritesheets/4098_char_spartan_and_basic_soldier_pal2_4101.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 155x33 (21 colors, 3 palette swaps)"
+      "notes": "PNG 229x55 (21 colors, 3 palette swaps)"
     },
     {
       "res_id": 4099,
@@ -1831,13 +1831,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 449,
+      "original_size": 777,
       "raw_path": "extracted/raw/RP5/res_5120_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_5120.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 12 anims, 12 compFrames, 96 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 12 anims, 20 compFrames, 181 parts, 0 hitboxes"
     },
     {
       "res_id": 5121,
@@ -1865,7 +1865,7 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 3186,
+      "original_size": 3192,
       "raw_path": "extracted/raw/RP5/res_5122_entry_02_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_5122.json"
@@ -1882,13 +1882,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 207,
+      "original_size": 213,
       "raw_path": "extracted/raw/RP5/res_5123_entry_03_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_5123.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 5126 (33 slices, flags=0x07FC)"
+      "notes": "Sprite Slice Table -> PNG 5126 (34 slices, flags=0x07FC)"
     },
     {
       "res_id": 5124,
@@ -1933,7 +1933,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 1223,
+      "original_size": 1994,
       "raw_path": "extracted/raw/RP5/res_5126_entry_06_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/5126_vfx_chests_orbs_savebeam_default.png",
@@ -1942,7 +1942,7 @@
         "extracted/images/spritesheets/5126_vfx_chests_orbs_savebeam_pal2_5131.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 79x27 (41 colors, 3 palette swaps)"
+      "notes": "PNG 53x97 (41 colors, 3 palette swaps)"
     },
     {
       "res_id": 5127,
@@ -1953,7 +1953,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 1221,
+      "original_size": 2439,
       "raw_path": "extracted/raw/RP5/res_5127_entry_07_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/5127_vfx_blade_trails_and_flames_default.png",
@@ -1962,7 +1962,7 @@
         "extracted/images/spritesheets/5127_vfx_blade_trails_and_flames_pal2_5134.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 48x43 (32 colors, 3 palette swaps)"
+      "notes": "PNG 140x38 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 5128,
@@ -1973,7 +1973,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 3001,
+      "original_size": 4907,
       "raw_path": "extracted/raw/RP5/res_5128_entry_08_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/5128_vfx_magic_medusa_and_hades_default.png",
@@ -1982,7 +1982,7 @@
         "extracted/images/spritesheets/5128_vfx_magic_medusa_and_hades_pal2_5144.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 218x34 (32 colors, 3 palette swaps)"
+      "notes": "PNG 209x85 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 5129,
@@ -2265,7 +2265,7 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 368,
+      "original_size": 372,
       "raw_path": "extracted/raw/RP6/res_6144_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_6144.json"
@@ -2282,13 +2282,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 11252,
+      "original_size": 11850,
       "raw_path": "extracted/raw/RP6/res_6145_entry_01_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_6145.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 20 anims, 151 compFrames, 2449 parts, 125 hitboxes"
+      "notes": "AnimBank v3: 20 anims, 151 compFrames, 2447 parts, 124 hitboxes"
     },
     {
       "res_id": 6146,
@@ -2333,7 +2333,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2422,
+      "original_size": 5003,
       "raw_path": "extracted/raw/RP6/res_6148_entry_04_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/6148_props_pushable_boxes_statues_default.png",
@@ -2342,7 +2342,7 @@
         "extracted/images/spritesheets/6148_props_pushable_boxes_statues_pal2_6152.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 37x125 (32 colors, 3 palette swaps)"
+      "notes": "PNG 54x201 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 6149,
@@ -2353,7 +2353,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 2987,
+      "original_size": 5894,
       "raw_path": "extracted/raw/RP6/res_6149_entry_05_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/6149_traps_pendulums_and_undead_default.png",
@@ -2362,7 +2362,7 @@
         "extracted/images/spritesheets/6149_traps_pendulums_and_undead_pal2_6155.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 58x103 (32 colors, 3 palette swaps)"
+      "notes": "PNG 77x184 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 6150,
@@ -2475,13 +2475,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 7669,
+      "original_size": 7834,
       "raw_path": "extracted/raw/RP7/res_7168_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_7168.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 32 anims, 142 compFrames, 1931 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 32 anims, 143 compFrames, 1948 parts, 0 hitboxes"
     },
     {
       "res_id": 7169,
@@ -2509,13 +2509,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 261,
+      "original_size": 445,
       "raw_path": "extracted/raw/RP7/res_7170_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/7170_vfx_blood_and_debris_particles_default.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 15x18 (16 colors, 0 palette swaps)"
+      "notes": "PNG 39x22 (16 colors, 0 palette swaps)"
     },
     {
       "res_id": 7171,
@@ -2696,13 +2696,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 151,
+      "original_size": 147,
       "raw_path": "extracted/raw/RP8/res_8192_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_8192.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 2 anims, 9 compFrames, 23 parts, 0 hitboxes"
+      "notes": "AnimBank v3: 2 anims, 9 compFrames, 22 parts, 0 hitboxes"
     },
     {
       "res_id": 8193,
@@ -2713,13 +2713,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 170,
+      "original_size": 163,
       "raw_path": "extracted/raw/RP8/res_8193_entry_01_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_8193.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 8194 (23 slices, flags=0x877C)"
+      "notes": "Sprite Slice Table -> PNG 8194 (22 slices, flags=0x877C)"
     },
     {
       "res_id": 8194,
@@ -2730,13 +2730,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 10438,
+      "original_size": 15885,
       "raw_path": "extracted/raw/RP8/res_8194_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/ui/8194_ui_splash_logos.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 310x93 (128 colors, 0 palette swaps)"
+      "notes": "PNG 510x76 (256 colors, 0 palette swaps)"
     },
     {
       "res_id": 9216,
@@ -2747,7 +2747,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 4067,
+      "original_size": 4108,
       "raw_path": "extracted/raw/RP9/res_9216_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_9216_arena.json"
@@ -2764,13 +2764,13 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 12852,
+      "original_size": 14119,
       "raw_path": "extracted/raw/RP9/res_9217_entry_01_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_9217_ch01_for_sparta.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Chapter 1: For Sparta (232x39 tiles, 27 object groups)"
+      "notes": "Chapter 1: For Sparta (232x45 tiles, 27 object groups)"
     },
     {
       "res_id": 10240,
@@ -2815,13 +2815,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 19077,
+      "original_size": 19282,
       "raw_path": "extracted/raw/RP13/res_13312_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_13312.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 17 anims, 139 compFrames, 5256 parts, 120 hitboxes"
+      "notes": "AnimBank v3: 17 anims, 139 compFrames, 5260 parts, 120 hitboxes"
     },
     {
       "res_id": 13313,
@@ -2849,7 +2849,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 5568,
+      "original_size": 9252,
       "raw_path": "extracted/raw/RP13/res_13314_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/13314_boss_argos_giant_default.png",
@@ -2858,7 +2858,7 @@
         "extracted/images/spritesheets/13314_boss_argos_giant_pal2_13317.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 150x88 (43 colors, 3 palette swaps)"
+      "notes": "PNG 139x225 (43 colors, 3 palette swaps)"
     },
     {
       "res_id": 13315,
@@ -2920,13 +2920,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 10082,
+      "original_size": 10223,
       "raw_path": "extracted/raw/RP14/res_14336_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_14336.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 18 anims, 107 compFrames, 2628 parts, 109 hitboxes"
+      "notes": "AnimBank v3: 18 anims, 107 compFrames, 2625 parts, 109 hitboxes"
     },
     {
       "res_id": 14337,
@@ -2937,13 +2937,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 825,
+      "original_size": 807,
       "raw_path": "extracted/raw/RP14/res_14337_entry_01_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_14337.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 14338 (136 slices, flags=0x87E4)"
+      "notes": "Sprite Slice Table -> PNG 14338 (133 slices, flags=0x87E4)"
     },
     {
       "res_id": 14338,
@@ -2954,13 +2954,13 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 4515,
+      "original_size": 6847,
       "raw_path": "extracted/raw/RP14/res_14338_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/14338_boss_dead_rider_assassin_default.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 96x120 (49 colors, 0 palette swaps)"
+      "notes": "PNG 206x130 (37 colors, 0 palette swaps)"
     },
     {
       "res_id": 15360,
@@ -2988,13 +2988,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 1545,
+      "original_size": 1801,
       "raw_path": "extracted/raw/RP15/res_15361_entry_01_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_15361.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 15362 (256 slices, flags=0x07E4)"
+      "notes": "Sprite Slice Table -> PNG 15362 (256 slices, flags=0x0764)"
     },
     {
       "res_id": 15362,
@@ -3005,7 +3005,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 5852,
+      "original_size": 9314,
       "raw_path": "extracted/raw/RP15/res_15362_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/15362_enemy_minotaur_default.png",
@@ -3014,7 +3014,7 @@
         "extracted/images/spritesheets/15362_enemy_minotaur_pal2_15365.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 86x129 (115 colors, 3 palette swaps)"
+      "notes": "PNG 399x69 (115 colors, 3 palette swaps)"
     },
     {
       "res_id": 15363,
@@ -3110,7 +3110,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 3061,
+      "original_size": 4753,
       "raw_path": "extracted/raw/RP16/res_16386_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/16386_enemy_gorgon_beast_default.png",
@@ -3119,7 +3119,7 @@
         "extracted/images/spritesheets/16386_enemy_gorgon_beast_pal2_16389.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 131x76 (45 colors, 3 palette swaps)"
+      "notes": "PNG 148x153 (45 colors, 3 palette swaps)"
     },
     {
       "res_id": 16387,
@@ -3215,7 +3215,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 3976,
+      "original_size": 6272,
       "raw_path": "extracted/raw/RP17/res_17410_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/17410_boss_cerberus_default.png",
@@ -3224,7 +3224,7 @@
         "extracted/images/spritesheets/17410_boss_cerberus_pal2_17413.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 157x64 (45 colors, 3 palette swaps)"
+      "notes": "PNG 105x234 (45 colors, 3 palette swaps)"
     },
     {
       "res_id": 17411,
@@ -3286,13 +3286,13 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 9802,
+      "original_size": 9860,
       "raw_path": "extracted/raw/RP18/res_18432_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_18432.json"
       ],
       "status": "DECODED_OK",
-      "notes": "AnimBank v3: 28 anims, 117 compFrames, 2499 parts, 111 hitboxes"
+      "notes": "AnimBank v3: 28 anims, 118 compFrames, 2514 parts, 114 hitboxes"
     },
     {
       "res_id": 18433,
@@ -3303,13 +3303,13 @@
       "type_u8": 254,
       "type_i8": -2,
       "type_name": "SPRITE_SLICE_OR_FONT_TABLE",
-      "original_size": 1275,
+      "original_size": 1281,
       "raw_path": "extracted/raw/RP18/res_18433_entry_01_type_254.bin",
       "extracted_paths": [
         "extracted/slices/slice_18433.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Sprite Slice Table -> PNG 18434 (211 slices, flags=0x07E4)"
+      "notes": "Sprite Slice Table -> PNG 18434 (212 slices, flags=0x07E4)"
     },
     {
       "res_id": 18434,
@@ -3320,7 +3320,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 3693,
+      "original_size": 6144,
       "raw_path": "extracted/raw/RP18/res_18434_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/18434_boss_ceryx_and_legionnaire_default.png",
@@ -3329,7 +3329,7 @@
         "extracted/images/spritesheets/18434_boss_ceryx_and_legionnaire_pal2_18437.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 178x48 (21 colors, 3 palette swaps)"
+      "notes": "PNG 148x141 (21 colors, 3 palette swaps)"
     },
     {
       "res_id": 18435,
@@ -3391,7 +3391,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 13159,
+      "original_size": 13287,
       "raw_path": "extracted/raw/RP19/res_19456_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_19456_ch02_dead_rider.json"
@@ -3408,7 +3408,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 10538,
+      "original_size": 10667,
       "raw_path": "extracted/raw/RP20/res_20480_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_20480_ch03_minotaur.json"
@@ -3425,7 +3425,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 11349,
+      "original_size": 11491,
       "raw_path": "extracted/raw/RP21/res_21504_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_21504_ch04_garden.json"
@@ -3442,7 +3442,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 8345,
+      "original_size": 8440,
       "raw_path": "extracted/raw/RP22/res_22528_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_22528_ch05_the_beast.json"
@@ -3459,7 +3459,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 10841,
+      "original_size": 10967,
       "raw_path": "extracted/raw/RP23/res_23552_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_23552_ch06_ruins.json"
@@ -3476,7 +3476,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 13573,
+      "original_size": 13594,
       "raw_path": "extracted/raw/RP24/res_24576_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_24576_ch07_catacombs.json"
@@ -3493,7 +3493,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 11324,
+      "original_size": 11437,
       "raw_path": "extracted/raw/RP25/res_25600_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_25600_ch08_labyrinth.json"
@@ -3510,13 +3510,13 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 9087,
+      "original_size": 9227,
       "raw_path": "extracted/raw/RP26/res_26624_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_26624_ch09_the_tower.json"
       ],
       "status": "DECODED_OK",
-      "notes": "Chapter 9: The Tower (41x138 tiles, 24 object groups)"
+      "notes": "Chapter 9: The Tower (41x138 tiles, 25 object groups)"
     },
     {
       "res_id": 27648,
@@ -3527,7 +3527,7 @@
       "type_u8": 245,
       "type_i8": -11,
       "type_name": "LEVEL_BITSTREAM",
-      "original_size": 5132,
+      "original_size": 5192,
       "raw_path": "extracted/raw/RP27/res_27648_entry_00_type_245.bin",
       "extracted_paths": [
         "extracted/levels/level_27648_ch10_messenger.json"
@@ -3544,7 +3544,7 @@
       "type_u8": 247,
       "type_i8": -9,
       "type_name": "ANIMATION_BANK",
-      "original_size": 59675,
+      "original_size": 59947,
       "raw_path": "extracted/raw/RP28/res_28672_entry_00_type_247.bin",
       "extracted_paths": [
         "extracted/animations/anim_28672.json"
@@ -3578,7 +3578,7 @@
       "type_u8": 253,
       "type_i8": -3,
       "type_name": "INDEXED_PNG",
-      "original_size": 6709,
+      "original_size": 11284,
       "raw_path": "extracted/raw/RP28/res_28674_entry_02_type_253.bin",
       "extracted_paths": [
         "extracted/images/spritesheets/28674_char_kratos_player_default.png",
@@ -3587,7 +3587,7 @@
         "extracted/images/spritesheets/28674_char_kratos_player_pal2_28677.png"
       ],
       "status": "DECODED_OK",
-      "notes": "PNG 258x55 (32 colors, 3 palette swaps)"
+      "notes": "PNG 289x119 (32 colors, 3 palette swaps)"
     },
     {
       "res_id": 28675,

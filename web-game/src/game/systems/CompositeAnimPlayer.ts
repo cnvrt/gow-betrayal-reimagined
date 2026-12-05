@@ -249,6 +249,18 @@ export class CompositeAnimPlayer {
   }
 
   /**
+   * Consumes and returns the current tick's cumulative root-motion delta (stepA, stepB),
+   * resetting stepA and stepB to 0.
+   */
+  public consumeRootMotion(): { dx: number; dy: number } {
+    const dx = this.stepA;
+    const dy = this.stepB;
+    this.stepA = 0;
+    this.stepB = 0;
+    return { dx, dy };
+  }
+
+  /**
    * Exact port of `a.a(c[] var1, int var2, int var3, int var4, int var5, int[] var6)` (`a.java` lines 1022-1056).
    * Computes the bounding box `[x, y, width, height]` of the current composite frame.
    */

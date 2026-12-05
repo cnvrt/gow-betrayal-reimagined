@@ -19,12 +19,46 @@ import PhaserCanvas from "./PhaserCanvas";
 
 export default function GameHost() {
   const [telemetry, setTelemetry] = useState<DebugTelemetry | null>(null);
+  const [showInspector, setShowInspector] = useState<boolean>(false);
+  const [manuallyToggled, setManuallyToggled] = useState<boolean>(false);
   const activeKeys = React.useRef(new Set<string>());
 
   useEffect(() => {
     return GameEvents.on<DebugTelemetry>(EVENT_TELEMETRY_UPDATE, (data) => {
       setTelemetry(data);
     });
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (manuallyToggled) {
+        setShowInspector(window.innerWidth > 860);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [manuallyToggled]);
+
+  useEffect(() => {
+    const handleClearKeys = () => {
+      activeKeys.current.clear();
+      updateGlobalInputState();
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "UP");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "DOWN");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "LEFT");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "RIGHT");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "ACTION");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "WEAPON");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "POWERUP");
+      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, "PAUSE");
+    };
+
+    window.addEventListener("blur", handleClearKeys);
+    document.addEventListener("visibilitychange", handleClearKeys);
+    return () => {
+      window.removeEventListener("blur", handleClearKeys);
+      document.removeEventListener("visibilitychange", handleClearKeys);
+    };
   }, []);
 
   const currentLevelId = telemetry?.levelResId ?? 9217;
@@ -37,6 +71,7 @@ export default function GameHost() {
       const actionMap: Record<string, number> = {
         UP: 1,
         LEFT: 2,
+        POWERUP: 3,
         RIGHT: 5,
         DOWN: 6,
         ACTION: 8,
@@ -58,21 +93,25 @@ export default function GameHost() {
   const bindHoldKey = (action: string) => ({
     onPointerDown: (e: React.PointerEvent) => {
       e.preventDefault();
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {}
       activeKeys.current.add(action);
       updateGlobalInputState();
       GameEvents.emit(EVENT_VIRTUAL_KEY_DOWN, action);
     },
-    onPointerUp: () => {
+    onPointerUp: (e: React.PointerEvent) => {
+      try {
+        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {}
       activeKeys.current.delete(action);
       updateGlobalInputState();
       GameEvents.emit(EVENT_VIRTUAL_KEY_UP, action);
     },
-    onPointerLeave: () => {
-      activeKeys.current.delete(action);
-      updateGlobalInputState();
-      GameEvents.emit(EVENT_VIRTUAL_KEY_UP, action);
-    },
-    onPointerCancel: () => {
+    onPointerCancel: (e: React.PointerEvent) => {
+      try {
+        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {}
       activeKeys.current.delete(action);
       updateGlobalInputState();
       GameEvents.emit(EVENT_VIRTUAL_KEY_UP, action);
@@ -87,11 +126,39 @@ export default function GameHost() {
     <main className="app-shell">
       <header className="top-banner">
         <div className="brand-block">
-          <span className="badge-phase">PHASE 6 AUDIO, MENUS &amp; TOUCH</span>
+          <span className="badge-phase">PHASE 7 OPTIMIZED</span>
           <h1>GOD OF WAR: BETRAYAL (2007 J2ME)</h1>
         </div>
-        <div className="specs-pill">
-          Native Viewport: <strong>{NATIVE_WIDTH} × {NATIVE_HEIGHT}</strong> (11:13 Aspect Locked • Pixel-Art Nearest)
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div className="specs-pill">
+            Native Viewport: <strong>{NATIVE_WIDTH} × {NATIVE_HEIGHT}</strong> (3:4 Aspect Locked • High-Res 22×22 Tiles)
+          </div>
+          <a
+            href="/characters"
+            className="ctrl-btn"
+            style={{ width: "auto", flex: "none", padding: "6px 12px", textDecoration: "none" }}
+          >
+            🎭 Characters & Assets
+          </a>
+          <a
+            href="/resources"
+            className="ctrl-btn"
+            style={{ width: "auto", flex: "none", padding: "6px 12px", textDecoration: "none" }}
+          >
+            📦 Resources
+          </a>
+          <button
+            type="button"
+            className={`ctrl-btn ${showInspector ? "active" : ""}`}
+            data-testid="toggle-inspector"
+            onClick={() => {
+              setManuallyToggled(true);
+              setShowInspector((prev) => !prev);
+            }}
+            style={{ width: "auto", flex: "none", padding: "6px 12px" }}
+          >
+            🛠 Inspector
+          </button>
         </div>
       </header>
 
@@ -103,19 +170,18 @@ export default function GameHost() {
             <div className="canvas-aspect-box">
               <PhaserCanvas />
             </div>
-            <div className="handset-label">SONY ERICSSON / NOKIA S60 • 176×208</div>
+            <div className="handset-label">SONY ERICSSON / NOKIA S60 • {NATIVE_WIDTH}×{NATIVE_HEIGHT}</div>
           </div>
 
           {/* Virtual D-Pad & Action Controls for Mobile & Desktop */}
           <div className="virtual-pad-bar">
-            {/* Top Softkey Bar: WEAPON (LSK) & PAUSE (RSK) */}
+            {/* Top Softkey Bar: WEAPON (LSK), POWER UP (#), & PAUSE (RSK) */}
             <div className="softkey-bar" style={{ display: "flex", justifyContent: "space-between", width: "100%", marginBottom: "8px", gap: "8px" }}>
               <button
                 type="button"
                 className="pad-btn"
                 data-testid="vk-WEAPON"
                 {...bindHoldKey("WEAPON")}
-                onClick={() => pulseKey("WEAPON")}
                 title="Cycle Weapon / Magic (X / K / *)"
                 style={{ flex: 1 }}
               >
@@ -123,14 +189,34 @@ export default function GameHost() {
               </button>
               <button
                 type="button"
+                className="pad-btn"
+                data-testid="vk-POWERUP"
+                {...bindHoldKey("POWERUP")}
+                onClick={() => {
+                  pulseKey("POWERUP");
+                  GameEvents.emit("powerup-toggle");
+                }}
+                title="Power Up Menu (E / U / #)"
+                style={{ flex: 1 }}
+              >
+                # PWR UP
+              </button>
+              <button
+                type="button"
+                tabIndex={-1}
                 className="pad-btn pause-pulse-btn"
                 data-testid="vk-PAUSE"
                 {...bindHoldKey("PAUSE")}
-                onClick={() => pulseKey("PAUSE")}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    pulseKey("PAUSE");
+                  }
+                }}
                 title="Pause Game / Menu (P / Escape)"
                 style={{ flex: 1 }}
               >
-                ⏸ PAUSE
+                ⏸ MENU
               </button>
             </div>
 
@@ -189,7 +275,8 @@ export default function GameHost() {
         </div>
 
         {/* Right: Phase 4 State Machine, Physics & Asset Inspector Panel */}
-        <aside className="debug-panel">
+        {showInspector && (
+          <aside className="debug-panel">
           <div className="panel-card">
             <h2>SCENE &amp; LEVEL SELECTOR</h2>
             <div className="scene-tabs">
@@ -392,12 +479,21 @@ export default function GameHost() {
                     {telemetry.renderedStampsCount} stamp parts • {telemetry.renderedEntitiesCount} anim players
                   </dd>
                 </div>
+                <div>
+                  <dt>Active Enemies</dt>
+                  <dd data-testid="telemetry-enemies">{telemetry.enemiesSummary ?? "none"}</dd>
+                </div>
+                <div>
+                  <dt>Doors / Gates</dt>
+                  <dd data-testid="telemetry-doors">{telemetry.doorsSummary ?? "none"}</dd>
+                </div>
               </dl>
             ) : (
               <p className="muted-status">Waiting for PhaserBootScene telemetry...</p>
             )}
           </div>
         </aside>
+      )}
       </section>
     </main>
   );

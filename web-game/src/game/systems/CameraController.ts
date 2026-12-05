@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { NATIVE_HEIGHT, NATIVE_WIDTH } from "../constants";
+import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE_SIZE } from "../constants";
 import { LevelRenderer } from "./LevelRenderer";
 
 /**
@@ -47,6 +47,7 @@ export class CameraController {
   private shakeOffsetY: number = 0;
 
   public freeLookMode: boolean = false;
+  private readonly verticalAnchorY: number = 168 + Math.round(NATIVE_HEIGHT * 0.25);
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
@@ -66,7 +67,7 @@ export class CameraController {
   public centerOn(x: number, y: number, facingRight: boolean = true): void {
     const lookAheadX = facingRight ? 44 : -44;
     const targetX = Phaser.Math.Clamp(x - 88 + lookAheadX, 0, this.aC);
-    const targetY = Phaser.Math.Clamp(y - 168, 0, this.aD);
+    const targetY = Phaser.Math.Clamp(y - this.verticalAnchorY, 0, this.aD);
 
     this.scrollX = Math.floor(targetX);
     this.scrollY = Math.floor(targetY);
@@ -142,13 +143,13 @@ export class CameraController {
             sy - plat.fk <= NATIVE_HEIGHT &&
             Math.abs(kratosY - plat.fi) < 16
           ) {
-            if (plat.fn && this.scrollY + 104 < plat.fi - plat.fk) {
+            if (plat.fn && this.scrollY + (NATIVE_HEIGHT >> 1) < plat.fi - plat.fk) {
               this.aM = true;
               this.aN = false;
               nearHintPlatform = true;
               break;
             }
-            if (plat.fo && this.scrollY + 104 > plat.fi) {
+            if (plat.fo && this.scrollY + (NATIVE_HEIGHT >> 1) > plat.fi) {
               this.aM = false;
               this.aN = true;
               nearHintPlatform = true;
@@ -192,7 +193,7 @@ export class CameraController {
     const lookAheadX = (facingRight ? 44 : -44) - (isClimbing ? (facingRight ? 44 : -44) : 0);
     const climbOffsetY = isClimbing ? 52 : 0;
     const desiredX = targetX - 88 + lookAheadX;
-    const desiredY = targetY - 168 + climbOffsetY;
+    const desiredY = targetY - this.verticalAnchorY + climbOffsetY;
 
     // 5. Group 3 camera trigger zones (`e.m()` lines 1680-1725)
     let inTriggerZone = false;
@@ -205,8 +206,8 @@ export class CameraController {
             LevelRenderer.rectsOverlap(
               trig.x,
               trig.y,
-              16,
-              16,
+              TILE_SIZE,
+              TILE_SIZE,
               kratosX - (kratosW >> 1),
               kratosY - kratosH,
               kratosW,

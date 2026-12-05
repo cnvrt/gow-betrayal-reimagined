@@ -1,4 +1,5 @@
 import * as Phaser from "phaser";
+import { TILE_SIZE } from "../constants";
 import { AssetRegistry } from "./AssetRegistry";
 import { CameraController } from "./CameraController";
 import { CompositeAnimPlayer } from "./CompositeAnimPlayer";
@@ -136,9 +137,79 @@ export class KratosController {
   public gL: number = 0; // Combo hit counter
   public gM: number = 0; // Combo display timer (ms)
   public hu: number = 0; // Red orbs collected in chapter
+  public gK: number = 0; // Combo hit index (e.java L415)
+  public gT: number = 0; // Blades upgrade shift level (e.java L424)
+  public gU: number = 0; // Artemis upgrade shift level (e.java L425)
+  public gZ: number = 0; // Medusa upgrade level (e.java L533)
+  public ha: number = 0; // Hades upgrade level (e.java L534)
+  public hb: number = 0; // Red orbs invested in Blades (e.java L1854)
+  public hc: number = 0; // Red orbs invested in Artemis (e.java L1871)
+  public hd: number = 0; // Red orbs invested in Medusa (e.java L1890)
+  public he: number = 0; // Red orbs invested in Hades (e.java L1903)
+  public invulnTimerMs: number = 0; // Invulnerability timer (e.java L5317-5350)
+  public deathGroundTimerMs: number = 0;
+  public isDeathSequenceDone: boolean = false;
+  public pendingHandLeverIdx: number = -1;
+  public qteHoldActive: boolean = false;
+
+  // Authentic J2ME damage tables (e.java lines 365-366, 6900)
+  private static readonly BLADES_DAMAGE_TABLE = [2, 2, 2, 4, 4, 4, 8];
+  private static readonly ARTEMIS_DAMAGE_TABLE = [4, 4, 10, 10, 18, 18];
+
+  public getAttackDamage(): number {
+    if (this.hf) {
+      const idx = Math.max(0, Math.min(this.gK, KratosController.ARTEMIS_DAMAGE_TABLE.length - 1));
+      return KratosController.ARTEMIS_DAMAGE_TABLE[idx] << this.gU;
+    }
+    const idx = Math.max(0, Math.min(this.gK, KratosController.BLADES_DAMAGE_TABLE.length - 1));
+    return KratosController.BLADES_DAMAGE_TABLE[idx] << this.gT;
+  }
+
+  public consumeArtemisHitMagic(): void {
+    const table = KratosController.ARTEMIS_DAMAGE_TABLE;
+    const idx = Math.max(0, Math.min(this.gK, table.length - 1));
+    const base = table[idx];
+    const drain = (base << 1) + base;
+    this.hp = Math.max(0, this.hp - drain);
+    if (this.hp <= 0) {
+      this.fQ = 0;
+      this.hf = false;
+    }
+  }
 
   // Attack swing toggle counter for authentic slash1/slash2 alternation
   public attackSwingCount: number = 0;
+  private playedSlamSfx: boolean = false;
+
+  // Authentic buffered melee combo chain state (`gK`/`gI`/`gJ`/`fR`/`fZ` in e.java)
+  private comboStep: number = 0;
+  private comboBuffered: boolean = false;
+  private comboElapsedMs: number = 0;
+  private comboFinishedReset: boolean = false;
+  private comboNextFacingRight: boolean = true;
+
+  private getArtemisComboLimit(): number {
+    return 2 + (this.gU >= 1 ? 1 : 0) + (this.gU >= 2 ? 1 : 0) + (this.gU >= 4 ? 1 : 0);
+  }
+
+  private getBladesComboLimit(): number {
+    return 3 + Math.min(3, this.gT);
+  }
+
+  private getComboBufferMinMs(): number {
+    if (this.comboFinishedReset) {
+      return 600;
+    }
+    const limit = this.hf ? this.getArtemisComboLimit() : this.getBladesComboLimit();
+    return this.comboStep > limit ? 600 : 150;
+  }
+
+  private bufferComboInput(nextFacingRight: boolean): void {
+    if (this.comboElapsedMs > this.getComboBufferMinMs()) {
+      this.comboBuffered = true;
+      this.comboNextFacingRight = nextFacingRight;
+    }
+  }
 
   public get state(): number {
     return this.hE;
@@ -166,8 +237,45 @@ export class KratosController {
     this.player?.setPosition(this.ge, this.gf);
   }
 
-  public applyDamage(dmg: number): void {
-    this.hn = Math.max(0, this.hn - dmg);
+  /**
+   * Exact port of Kratos taking damage, block recoil, knockdown & invulnerability frames
+   * (`e.java` lines 5317-5350, 7025-7035).
+   */
+  public applyDamage(amount: number, fromRight?: boolean): boolean {
+    if (
+      this.invulnTimerMs > 0 ||
+      this.hE === 60 ||
+      this.hE === 77 ||
+      this.isGrabOrSpecialHold() ||
+      this.hE === 52 ||
+      this.hE === 53
+    ) {
+      return false;
+    }
+
+    if (this.hA) {
+      this.gm = true;
+      if (fromRight !== undefined) {
+        this.hy = fromRight;
+        this.player.setFlip(!this.hy, false);
+      }
+      this.setState(97);
+      this.invulnTimerMs = 250;
+      return false;
+    }
+
+    this.hn = Math.max(0, this.hn - amount);
+    this.invulnTimerMs = 450;
+
+    if (this.hn <= 0) {
+      this.setState(this.gC ? 52 : 26);
+    } else if (amount > 50) {
+      this.setState(7);
+    } else {
+      this.setState(fromRight === undefined || fromRight === this.hy ? 5 : 100);
+    }
+
+    return true;
   }
 
   // Pushable box index (`gh` in e.java)
@@ -214,22 +322,32 @@ export class KratosController {
    * and sub-tile offsets (`hl, hm`).
    */
   public initPlayerState(): void {
+    this.deathGroundTimerMs = 0;
+    this.isDeathSequenceDone = false;
+    this.qteHoldActive = false;
     this.gm = false;
     this.aS = false;
     this.hA = false;
     this.gy = false;
     this.gr = false;
     this.gk = false;
-    this.gA = Math.floor(this.ge / 16);
-    this.gB = Math.floor(this.gf / 16);
+    this.playedSlamSfx = false;
+    this.comboStep = 0;
+    this.comboBuffered = false;
+    this.comboElapsedMs = 0;
+    this.comboFinishedReset = false;
+    this.comboNextFacingRight = this.hy;
+    this.gK = 0;
+    this.gA = Math.floor(this.ge / TILE_SIZE);
+    this.gB = Math.floor(this.gf / TILE_SIZE);
     this.setState(0);
 
     const bounds = this.player.getFrameBounds(0, 0, 0);
-    this.hm = this.gf % 16;
-    this.hl = this.ge % 16;
+    this.hm = (this.gf % TILE_SIZE) << 8;
+    this.hl = (this.ge % TILE_SIZE) << 8;
     this.gG = (bounds.width || 32) >> 1;
     this.gH = bounds.height || 32;
-    this.hk = Math.max(1, Math.floor(this.gH / 16));
+    this.hk = Math.max(1, Math.floor(this.gH / TILE_SIZE));
     this.hB = this.gG >> 1;
     this.hC = -(this.gG >> 1);
 
@@ -237,13 +355,21 @@ export class KratosController {
     this.player.setFlip(!this.hy, false);
   }
 
+  public get footTileX(): number {
+    return Math.floor(this.ge / TILE_SIZE);
+  }
+
+  public get footTileY(): number {
+    return (this.hm >> 8) + 1 >= TILE_SIZE ? this.gB + 1 : this.gB;
+  }
+
   private get vTileX(): number {
-    return Math.floor(this.ge / 16);
+    return this.footTileX;
   }
 
   private get wTileY(): number {
     const maxTy = this.levelRenderer.level.dimensions.height_tiles - 1;
-    const ty = Math.floor(this.gf / 16);
+    const ty = Math.floor(this.gf / TILE_SIZE);
     return ty > maxTy ? maxTy : ty;
   }
 
@@ -253,56 +379,78 @@ export class KratosController {
    * and starts the corresponding animation sequence on Bank `28672`.
    */
   public setState(var1: number): void {
-    const prevState = this.hE;
+    if (var1 !== 52 && var1 !== 53) {
+      this.deathGroundTimerMs = 0;
+      this.isDeathSequenceDone = false;
+    }
+    if (var1 !== 88 && var1 !== 91 && var1 !== 108 && var1 !== 114) {
+      this.qteHoldActive = false;
+    }
     this.hE = var1;
+    this.playedSlamSfx = false;
 
-    // Trigger attack swing SFX (slash1 / slash2 alternating) when Kratos enters an attack state:
-    // Support states 5, 7, 8, 14 as well as standard attack states (54..66, 67..75, 47, 36, 94, 95)
-    const isAttackState =
-      var1 === 5 ||
-      var1 === 7 ||
-      var1 === 8 ||
-      var1 === 14 ||
-      (var1 >= 54 && var1 <= 66) ||
-      (var1 >= 67 && var1 <= 75) ||
-      var1 === 47 ||
-      var1 === 36 ||
-      var1 === 94 ||
-      var1 === 95;
-
-    if (isAttackState && prevState !== var1) {
-      const sfx = this.attackSwingCount % 2 === 0 ? "slash1" : "slash2";
-      this.attackSwingCount++;
-      AudioManager.getInstance().playSfx(sfx);
+    // Authentic Blade of Artemis animation mapping (e.java lines 4579-4620):
+    // Run (9) and jumps/falls (24..28) use the same animation IDs for both weapons.
+    if (var1 === 22 && this.hf) {
+      var1 = 20;
     }
-    if (var1 === 3 && this.hF !== 3) {
+
+    if ((var1 === 5 || var1 === 8) && this.hf) {
+      var1++;
+    } else if (var1 === 100 && this.hf) {
+      var1++;
+    } else if (var1 === 38 && this.hf) {
+      var1 = 39;
+    } else if (var1 === 27 && this.hf) {
+      var1 = 29;
+    } else if (var1 === 3 && this.hf) {
       var1 = 4;
+    } else if (var1 === 97 && this.hf) {
+      var1 = 98;
     }
 
-    if (this.hf) {
-      if (var1 === 28 && this.hF !== 27) {
-        var1 = 87;
-      } else if (var1 === 0) {
-        var1 = 79;
-      } else if (var1 === 9) {
-        var1 = 80;
-      } else if (var1 === 24) {
-        var1 = 81;
-      } else if (var1 === 25) {
-        var1 = 82;
-      } else if (var1 === 26) {
-        var1 = 83;
-      } else if (var1 === 27) {
-        var1 = 84;
-      } else if (var1 === 28) {
-        var1 = 85;
-      } else if (var1 === 3) {
-        var1 = 77;
-      } else if (var1 === 4) {
-        var1 = 78;
-      } else if (var1 === 30) {
-        var1 = 86;
+    if (var1 === 0) {
+      this.gz = false;
+      if (this.gD) {
+        var1 = 10;
+      } else if (this.hf) {
+        var1 = 1;
       }
+    } else if (var1 === 31 && this.hf) {
+      var1 = 32;
+    } else if (var1 === 54) {
+      if (this.comboFinishedReset) {
+        this.comboFinishedReset = false;
+        this.comboStep = 0;
+      }
+      if (this.hf || (!this.hg && !this.hh)) {
+        const baseAnim = this.hf ? 72 : 54;
+        const finisherAnim = this.hf ? 77 : 60;
+        const limit = this.hf ? this.getArtemisComboLimit() : this.getBladesComboLimit();
+        if (this.comboStep < limit) {
+          var1 = baseAnim + this.comboStep;
+          this.comboStep++;
+        } else {
+          var1 = finisherAnim;
+          this.comboBuffered = false;
+          this.comboFinishedReset = true;
+        }
+      }
+      this.hE = var1;
+    } else if (var1 === 67) {
+      const baseAnim = this.hf ? 83 : 67;
+      const finisherAnim = this.hf ? 85 : 69;
+      const airLimit = this.gT < 3 ? 2 : 3;
+      if (this.comboStep >= airLimit) {
+        var1 = baseAnim;
+        this.comboStep = 0;
+      } else if (this.comboStep === airLimit - 1) {
+        var1 = finisherAnim;
+      } else {
+        var1 = baseAnim + this.comboStep;
+      }
+      this.comboStep++;
+      this.hE = var1;
     }
 
     if (this.gD) {
@@ -313,29 +461,89 @@ export class KratosController {
       }
     }
 
-    this.gq = this.hE === 15 || this.hE === 17;
+    if (this.hE === 15 || this.hE === 17) {
+      this.gq = true;
+      if (this.hf) {
+        var1++;
+      }
+    } else {
+      this.gq = false;
+    }
+
     this.gn = this.hE === 31;
-    this.go = this.hE === 21 || this.hE === 22 || this.hE === 23;
+    this.go = this.hE === 21 || this.hE === 22 || this.hE === 23 || (this.hf && this.hE === 20);
     this.gs = this.hE === 50 || this.hE === 51;
-    this.gl = this.hE === 5 || this.hE === 100 || this.hE === 7;
+    this.gl =
+      this.hE === 5 ||
+      this.hE === 6 ||
+      this.hE === 7 ||
+      this.hE === 8 ||
+      this.hE === 100 ||
+      this.hE === 101;
     this.gz =
       (this.hE >= 54 && this.hE <= 66) ||
-      (this.hE >= 76 && this.hE < 83 && var1 !== 79 && var1 !== 80 && var1 !== 81 && var1 !== 82) ||
+      (this.hE >= 72 && this.hE <= 77) ||
       this.hE === 94 ||
       this.hE === 95;
     this.gt =
-      (this.hE >= 67 && this.hE < 76) ||
-      (this.hE >= 83 && this.hE <= 87 && var1 !== 83 && var1 !== 84 && var1 !== 85 && var1 !== 86 && var1 !== 87);
-    this.gr =
-      this.hE === 33 || this.hE === 34 || this.hE === 35 || this.hE === 36 || this.hE === 44;
+      (this.hE >= 67 && this.hE <= 69) ||
+      (this.hE >= 83 && this.hE <= 85) ||
+      (this.hE >= 91 && this.hE <= 93);
+    if (this.hE !== 33 && this.hE !== 34 && this.hE !== 35 && this.hE !== 36) {
+      this.gr = false;
+      this.gy = false;
+    } else {
+      this.gr = true;
+    }
     this.gu =
       this.hE === 45 || this.hE === 46 || this.hE === 47 || this.hE === 118 || this.hE === 119;
-    this.gv = this.hE === 37;
+    if (this.hE !== 37 && this.hE !== 40) {
+      this.gv = false;
+      this.gy = false;
+    } else {
+      this.gv = true;
+    }
     this.gw = this.hE === 30;
     this.gx = this.hE === 9;
 
+    // Track hit combo index gK & clear combo buffer on non-attack transitions (e.java lines 4621-4691)
+    if (!this.gt && (!this.gz || this.hE === 94 || this.hE === 95)) {
+      this.gK = 0;
+      this.comboStep = 0;
+      this.comboBuffered = false;
+      this.comboFinishedReset = false;
+      this.comboElapsedMs = 0;
+    } else if (this.comboStep > 0) {
+      this.gK = this.comboStep;
+    } else if (this.hE >= 54 && this.hE <= 59) {
+      this.gK = this.hE - 53;
+    } else if (this.hE === 60) {
+      this.gK = this.getBladesComboLimit();
+    } else if (this.hE >= 72 && this.hE <= 76) {
+      this.gK = this.hE - 71;
+    } else if (this.hE === 77) {
+      this.gK = this.getArtemisComboLimit();
+    } else if (this.hE >= 67 && this.hE <= 69) {
+      this.gK = this.hE - 66;
+    } else if (this.hE >= 83 && this.hE <= 85) {
+      this.gK = this.hE - 82;
+    } else {
+      this.gK = 0;
+    }
+
     this.hF = var1;
     this.player.setAnimation(var1);
+  }
+
+  public isGrabOrSpecialHold(): boolean {
+    return (
+      this.hE === 12 ||
+      this.hE === 13 ||
+      this.hE === 14 ||
+      (this.hE >= 88 && this.hE <= 93) ||
+      (this.hE >= 108 && this.hE <= 110) ||
+      (this.hE >= 113 && this.hE <= 117)
+    );
   }
 
   /**
@@ -343,8 +551,12 @@ export class KratosController {
    * Advances Kratos's sensors, animation, root motion, gravity, input handlers, and DDA collision.
    */
   public update(dtMs: number, input: InputManager): void {
-    const var1 = this.vTileX;
-    const var2 = (this.hm >> 8) + 1 >= 16 ? this.gB + 1 : this.gB;
+    if (this.invulnTimerMs > 0) {
+      this.invulnTimerMs = Math.max(0, this.invulnTimerMs - dtMs);
+    }
+
+    const var1 = this.footTileX;
+    const var2 = this.footTileY;
 
     this.gC = this.gk;
     const prevBeam = this.gD;
@@ -370,12 +582,16 @@ export class KratosController {
     }
 
     let var6 = this.player.update(dtMs);
+    if (this.pendingHandLeverIdx >= 0 && this.gq && (this.player.keyframeIndex >= 3 || !var6)) {
+      this.levelRenderer.pendingLeverAnimIdx = this.pendingHandLeverIdx;
+      this.pendingHandLeverIdx = -1;
+    }
     this.checkContextTriggers(var1, var2);
 
     if (this.hE !== 52 && this.hE !== 53) {
       // Gravity accumulation in Fall state (`hE == 26`, lines 4778-4788)
       if (this.hE === 26) {
-        this.player.stepB += this.hO;
+        this.player.stepB += (this.hO * dtMs) / 40;
         this.hP += dtMs;
         if (this.hP > 200) {
           this.hP -= 200;
@@ -413,6 +629,22 @@ export class KratosController {
         var6 = this.handlePressedInput(input.s, var6);
       }
 
+      // Medusa's Gaze hold/release & magic drain (`e.java` lines 5116-5128)
+      if (this.hE === 94) {
+        if (input.t !== 8 || this.hp <= 0) {
+          this.setState(0);
+          if (this.hp <= 0) {
+            this.hp = 0;
+          }
+          this.fQ = 0;
+          this.hf = false;
+          this.hg = false;
+          this.hh = false;
+        } else {
+          this.hp = Math.max(0, this.hp - Math.round((12 * dtMs) / 50));
+        }
+      }
+
       // Key release transitions (`z()`)
       this.handleReleaseTransitions(input.t);
 
@@ -424,6 +656,9 @@ export class KratosController {
         !this.gu &&
         !this.gk &&
         this.hE !== 26 &&
+        this.hE !== 70 &&
+        this.hE !== 76 &&
+        this.hE !== 77 &&
         this.hE !== 99 &&
         this.hE !== 48 &&
         !this.gw &&
@@ -436,8 +671,35 @@ export class KratosController {
         this.setState(28);
       }
 
+      if (this.hn <= 0 && !this.isGrabOrSpecialHold() && (!this.go || this.hF === 21)) {
+        if (!this.gC && this.hF !== 26) {
+          this.setState(26);
+        } else if (this.gC && this.hF !== 52 && this.hF !== 53) {
+          this.setState(52);
+          this.hn = 0;
+        }
+      }
+
       // Sub-tile DDA collision solver (`f(var1, var2)`)
       this.solveCollision(var1, var2);
+    } else {
+      this.solveCollision(var1, var2);
+      if (this.hE === 52 && !var6) {
+        this.setState(53);
+        this.deathGroundTimerMs = 0;
+      } else if (this.hE === 53) {
+        this.deathGroundTimerMs += dtMs;
+        if (!var6 && this.deathGroundTimerMs >= 500) {
+          this.isDeathSequenceDone = true;
+        }
+      }
+    }
+
+    // Track elapsed attack combo window (`gJ` in e.java lines 4868-4872)
+    if ((this.gz && this.hE !== 94 && this.hE !== 95) || this.gt) {
+      this.comboElapsedMs += dtMs;
+    } else {
+      this.comboElapsedMs = 0;
     }
 
     // Reset combo timer when expired
@@ -491,16 +753,21 @@ export class KratosController {
    * Exact port of `e.H()` (`e.java` lines 5711-5716): Held Up (`t == 1`).
    */
   private handleHeldUp(): void {
+    const climbCheckX = this.gA + (this.hy ? 1 : -1);
     const climbTileFlags = this.levelRenderer.getTileFlags(
-      this.gA + (this.hy ? 1 : -1),
+      climbCheckX,
       this.gB - this.hk - 1
     );
-    if (
-      this.gr &&
-      this.hE === 33 &&
-      ((climbTileFlags & 8) !== 0 || (climbTileFlags & 1) === 0)
-    ) {
-      this.setState(35);
+    if (this.gr && this.hE === 33) {
+      if (this.gy && (climbTileFlags & 1) === 0) {
+        this.gy = false;
+        this.setState(38);
+        return;
+      }
+      if ((climbTileFlags & 8) !== 0 || (climbTileFlags & 1) === 0) {
+        this.setState(35);
+        return;
+      }
     }
   }
 
@@ -510,9 +777,9 @@ export class KratosController {
   private handleHeldDown(): void {
     if (this.gr) {
       if (this.hE === 33) {
-        if (
-          (this.levelRenderer.getTileFlags(this.gA + (this.hy ? 1 : -1), this.gB + 1) & 8) !== 0
-        ) {
+        this.gy = false;
+        const climbX = this.gA + (this.hy ? 1 : -1);
+        if ((this.levelRenderer.getTileFlags(climbX, this.gB + 1) & 8) !== 0) {
           this.setState(34);
           return;
         }
@@ -526,7 +793,7 @@ export class KratosController {
       }
       if (this.hF === 120) {
         this.setState(26);
-        this.gf += 16;
+        this.gf += TILE_SIZE;
       }
     }
   }
@@ -567,13 +834,13 @@ export class KratosController {
           (fRight0 & 512) === 0
         ) {
           if ((fRight0 & 1) !== 0) {
-            this.ge = (this.gA + 1) * 16 - (this.gG >> 1);
+            this.ge = (this.gA + 1) * TILE_SIZE - (this.gG >> 1);
           }
         } else {
           if ((fRight0 & 512) !== 0) {
             const var1 =
               (this.levelRenderer.getTileFlags(this.gA, this.gB) & 512) !== 0 ? -1 : 0;
-            this.ge = (this.gA + 1 + var1) * 16 - (this.gG >> 1);
+            this.ge = (this.gA + 1 + var1) * TILE_SIZE - (this.gG >> 1);
           }
           this.setState(9);
           this.hA = false;
@@ -630,12 +897,12 @@ export class KratosController {
             (fLeft1 & 1) !== 0 ||
             (fLeft2 & 1) !== 0
           ) {
-            this.ge = (this.gA + ((fCurr0 & 1) !== 0 ? 1 : 0)) * 16 + (this.gG >> 1);
+            this.ge = (this.gA + ((fCurr0 & 1) !== 0 ? 1 : 0)) * TILE_SIZE + (this.gG >> 1);
           }
         } else {
           if ((fLeft0 & 512) !== 0) {
             const var1 = (fCurr0 & 512) !== 0 ? 1 : 0;
-            this.ge = (this.gA + var1) * 16 + (this.gG >> 1);
+            this.ge = (this.gA + var1) * TILE_SIZE + (this.gG >> 1);
           }
           this.setState(9);
           this.hA = false;
@@ -700,12 +967,15 @@ export class KratosController {
       return;
     }
 
+    // Waterfall grapple swing / stairs check (state 30, e.java lines 5640-5648)
     if (!this.gw && this.hy && this.gE) {
+      this.gw = false;
       this.setState(30);
       return;
     }
 
     if (!this.gw && !this.hy && this.gF) {
+      this.gw = false;
       this.setState(30);
       return;
     }
@@ -764,6 +1034,15 @@ export class KratosController {
       if (!this.solvePushBoxMove()) {
         this.setState(21);
       }
+    } else if (
+      (this.hy || (this.comboBuffered && this.comboNextFacingRight)) &&
+      (this.gz || this.gt) &&
+      this.hE !== 94 &&
+      this.hE !== 95 &&
+      !this.gr &&
+      !this.gu
+    ) {
+      this.bufferComboInput(false);
     } else if (this.gr && !this.gz) {
       if (this.hy) {
         this.hy = false;
@@ -790,6 +1069,15 @@ export class KratosController {
       if (!this.solvePushBoxMove()) {
         this.setState(21);
       }
+    } else if (
+      (!this.hy || (this.comboBuffered && !this.comboNextFacingRight)) &&
+      (this.gz || this.gt) &&
+      this.hE !== 94 &&
+      this.hE !== 95 &&
+      !this.gr &&
+      !this.gu
+    ) {
+      this.bufferComboInput(true);
     } else if (this.gr && !this.gz) {
       if (!this.hy) {
         this.hy = true;
@@ -817,6 +1105,7 @@ export class KratosController {
           const chest = this.levelRenderer.chests[i];
           if (
             !chest.ft &&
+            chest.fx < 4 &&
             LevelRenderer.rectsOverlap(
               chest.fu,
               chest.fv,
@@ -827,7 +1116,7 @@ export class KratosController {
               this.gG,
               this.gH
             ) &&
-            Math.abs(this.gf - chest.fv) < 8
+            Math.abs(this.gf - chest.fv) < 11
           ) {
             this.setState(31);
             this.ge = chest.fu + (chest.fr >> 1);
@@ -847,14 +1136,14 @@ export class KratosController {
             this.gf - this.gH,
             this.gG,
             this.gH,
-            lever.cC - 16,
+            lever.cC - TILE_SIZE,
             lever.cD,
-            32,
-            16
+            TILE_SIZE * 2,
+            TILE_SIZE
           )
         ) {
           this.levelRenderer.pendingLeverDoorTriggerIdx = i;
-          this.levelRenderer.pendingLeverAnimIdx = i;
+          this.pendingHandLeverIdx = i;
           if (!lever.cH) {
             this.setState(15);
           } else {
@@ -890,7 +1179,13 @@ export class KratosController {
    * Exact port of `e.h(boolean var1)` (`e.java` lines 5370-5443): Single-press Action (`s == 8`).
    */
   private handlePressAction(var1: boolean): boolean {
-    if (!this.gq && !this.go && !this.gn && this.gC && !this.gD) {
+    if (
+      !this.gq &&
+      !this.go &&
+      !this.gn &&
+      (this.gC || (this.gz && this.hE !== 94 && this.hE !== 95)) &&
+      !this.gD
+    ) {
       if (this.hE === 0 || this.hE === 3) {
         this.hA = false;
         var1 = true;
@@ -901,17 +1196,21 @@ export class KratosController {
           // Army of Hades
           this.setState(95);
         } else {
-          // Basic ground attack chain
+          // Basic ground attack chain (54 for Blades, 72 for Artemis)
+          this.hg = false;
+          this.hh = false;
+          if (this.hf && this.hp <= 0) {
+            this.fQ = 0;
+            this.hf = false;
+          }
+          this.comboNextFacingRight = this.hy;
           this.setState(54);
         }
-      } else if (this.gz) {
-        // Combo advance
-        if (this.hE === 54) this.setState(55);
-        else if (this.hE === 55) this.setState(56);
-        else if (this.hE === 56) this.setState(60);
-        else if (this.hE === 72) this.setState(73);
-        else if (this.hE === 73) this.setState(74);
-        else if (this.hE === 74) this.setState(77);
+      } else if (this.gz && this.hE !== 94 && this.hE !== 95) {
+        // Buffer next ground combo hit without interrupting current swing (e.java lines 5373-5382)
+        if (!this.hg && !this.hh && (!this.hf || this.hp > 0)) {
+          this.bufferComboInput(this.hy);
+        }
       }
     } else if (
       !this.gC &&
@@ -920,16 +1219,21 @@ export class KratosController {
       !this.gu &&
       this.hF !== 120 &&
       this.hF !== 121 &&
+      !this.gz &&
       this.hE !== 37
     ) {
+      if ((this.hf && this.hp <= 0) || this.hg || this.hh) {
+        this.fQ = 0;
+        this.hf = false;
+        this.hg = false;
+        this.hh = false;
+      }
       if (!this.gt) {
+        this.comboNextFacingRight = this.hy;
         this.setState(67);
-      } else {
-        // Air combo advance
-        if (this.hE === 67) this.setState(68);
-        else if (this.hE === 68) this.setState(69);
-        else if (this.hE === 83) this.setState(84);
-        else if (this.hE === 84) this.setState(85);
+      } else if (this.hE !== 91 && this.hE !== 92 && this.hE !== 93) {
+        // Buffer next air combo hit without interrupting current swing (e.java lines 5420-5429)
+        this.bufferComboInput(this.hy);
       }
     } else if (this.gu && !this.gz) {
       if (this.hE !== 47) {
@@ -971,6 +1275,9 @@ export class KratosController {
    * Exact port of `e.e(boolean var1)` (`e.java` lines 5081-5094): Airborne transitions.
    */
   private handleAirborneTransition(var1: boolean): void {
+    if (this.isGrabOrSpecialHold()) {
+      return;
+    }
     if (
       (this.hE !== 24 && this.hE !== 25 && this.hE !== 44 && this.hE !== 38 ? true : var1) &&
       (this.hE === 24 ||
@@ -998,12 +1305,20 @@ export class KratosController {
    * Exact port of `e.d(boolean var1)` (`e.java` lines 4917-5079): Animation completion transitions.
    */
   private handleAnimCompleteTransition(var1: boolean): void {
+    if (
+      this.qteHoldActive &&
+      (this.hE === 88 || this.hE === 91 || this.hE === 108 || this.hE === 114)
+    ) {
+      return;
+    }
+
     // 1. Open Chest completion (`hE == 31`, lines 4918-4928)
     if (this.hE === 31 && !var1) {
       for (let i = this.levelRenderer.chests.length - 1; i >= 0; i--) {
         const chest = this.levelRenderer.chests[i];
         if (
           !chest.ft &&
+          chest.fx < 4 &&
           LevelRenderer.rectsOverlap(
             chest.fu,
             chest.fv,
@@ -1016,12 +1331,13 @@ export class KratosController {
           )
         ) {
           chest.fx += 4;
-          this.setState(31);
-          chest.player.setAnimation(chest.fx);
           chest.ft = true;
+          chest.player.setAnimation(chest.fx);
           this.levelRenderer.clearTriggerFlagsAround(this.gA, this.gB);
         }
       }
+      this.setState(0);
+      return;
     }
 
     if (this.hE === 27 && !this.hA && !this.hf) {
@@ -1030,21 +1346,41 @@ export class KratosController {
       this.setState(3);
     } else if (this.hA && this.hE === 3) {
       this.setState(3);
-    } else if (this.hE === 38) {
+    } else if (this.hE === 38 || this.hE === 39) {
       this.setState(0);
     } else if (this.hE === 40) {
       this.setState(26);
+    } else if (this.hE === 29) {
+      this.setState(0);
     } else if (this.hF === 121) {
       if ((this.levelRenderer.getTileFlags(this.gA, this.gB + 1) & 8192) !== 0) {
         this.gD = true;
       }
       this.setState(0);
     } else if (this.hF === 120) {
-      this.gf += 16;
+      this.gf += TILE_SIZE;
       this.setState(26);
     } else if (this.hE !== 47 && this.hE !== 119 && this.hE !== 118) {
       if (this.hE === 97) {
         this.setState(3);
+      } else if (this.gz && this.hE !== 94 && this.hE !== 95 && this.comboBuffered) {
+        if (this.hf && this.hp <= 0) {
+          this.fQ = 0;
+          this.hf = false;
+        }
+        this.hy = this.comboNextFacingRight;
+        this.setState(54);
+        this.comboElapsedMs = 0;
+        this.comboBuffered = false;
+      } else if (this.gt && !this.gC && this.comboBuffered) {
+        if (this.hf && this.hp <= 0) {
+          this.fQ = 0;
+          this.hf = false;
+        }
+        this.hy = this.comboNextFacingRight;
+        this.setState(67);
+        this.comboElapsedMs = 0;
+        this.comboBuffered = false;
       } else {
         if (this.hE === 23) {
           this.setState(21);
@@ -1071,7 +1407,14 @@ export class KratosController {
           this.setState(0);
           return;
         }
-        if (this.hE !== 26 && this.gt) {
+        if (this.hE === 92 || this.hE === 93) {
+          const groundedNow =
+            this.gC ||
+            (this.levelRenderer.getTileFlags(this.footTileX, this.footTileY) & 1) !== 0;
+          this.setState(groundedNow ? 0 : 26);
+          return;
+        }
+        if (this.hE !== 26 && this.hE !== 70 && this.gt) {
           this.setState(70);
           return;
         }
@@ -1127,22 +1470,24 @@ export class KratosController {
       return false;
     }
 
+    const baseTy = box.eV;
     for (let dx = 0; dx < box.eY; dx++) {
-      for (let dy = 0; dy < box.eZ; dy++) {
-        this.levelRenderer.clearTileFlag(box.eU + dx, var4 - dy, 1 | 512);
+      for (let dy = 1; dy <= box.eZ; dy++) {
+        this.levelRenderer.clearTileFlag(box.eU + dx, baseTy - dy, 1 | 512);
         if (box.fa) {
-          this.levelRenderer.clearTileFlag(box.eU + dx, var4 - dy, 8);
+          this.levelRenderer.clearTileFlag(box.eU + dx, baseTy - dy, 8);
         }
       }
     }
 
     box.eU += var1 > 0 ? 1 + var2 : -(1 + var2);
+    box.moveDir = var1 > 0 ? 1 : -1;
 
     for (let dx = 0; dx < box.eY; dx++) {
-      for (let dy = 0; dy < box.eZ; dy++) {
-        this.levelRenderer.setTileFlag(box.eU + dx, var4 - dy, 1 | 512);
+      for (let dy = 1; dy <= box.eZ; dy++) {
+        this.levelRenderer.setTileFlag(box.eU + dx, baseTy - dy, 1 | 512);
         if (box.fa) {
-          this.levelRenderer.setTileFlag(var3 + dx + var2 + box.eY * var1, var4 - dy, 8);
+          this.levelRenderer.setTileFlag(box.eU + dx, baseTy - dy, 8);
         }
       }
     }
@@ -1170,18 +1515,19 @@ export class KratosController {
       this.gf -= 1;
     }
 
+    const tileFixed = TILE_SIZE << 8;
     let var5 = var1;
     let var6 = this.wTileY;
-    this.hl = (this.ge - var1 * 16) << 8;
+    this.hl = (this.ge - var1 * TILE_SIZE) << 8;
     if (this.hl <= 0) {
       var5 = var1 - 1;
-      this.hl += 4096;
-    } else if (this.hl >= 4096) {
+      this.hl += tileFixed;
+    } else if (this.hl >= tileFixed) {
       var5 = var1 + 1;
-      this.hl -= 4096;
+      this.hl -= tileFixed;
     }
 
-    this.hm = (this.gf - var6 * 16) << 8;
+    this.hm = (this.gf - var6 * TILE_SIZE) << 8;
     if (stepA !== 0) {
       this.ge -=
         (!this.hy || stepA <= 0) && (this.hy || stepA >= 0) ? this.hC : this.hB - 1;
@@ -1193,21 +1539,21 @@ export class KratosController {
       this.gf += 1;
     }
 
-    let var7 = (stepA > 0 ? stepA : -stepA) << 8;
-    let var8 = (stepB > 0 ? stepB : -stepB) << 8;
+    let var7 = Math.round(Math.abs(stepA) * 256);
+    let var8 = Math.round(Math.abs(stepB) * 256);
     let var9 = var7;
     let var10 = var8;
     this.hG = true;
     this.hH = true;
 
     if (var7 > var8) {
-      if (var7 > 4096) {
-        var8 = Math.trunc(((var8 * 16) << 8) / var7);
-        var7 = 4096;
+      if (var7 > tileFixed) {
+        var8 = Math.trunc(((var8 * TILE_SIZE) << 8) / var7);
+        var7 = tileFixed;
       }
-    } else if (var8 > 4096) {
-      var7 = Math.trunc(((var7 * 16) << 8) / var8);
-      var8 = 4096;
+    } else if (var8 > tileFixed) {
+      var7 = Math.trunc(((var7 * TILE_SIZE) << 8) / var8);
+      var8 = tileFixed;
     }
 
     const var3 =
@@ -1221,19 +1567,19 @@ export class KratosController {
     while (var11 < var9 || var12 < var10) {
       this.hl += var3;
       this.hm += var4;
-      if (this.hl >= 4096) {
-        this.hl -= 4096;
+      if (this.hl >= tileFixed) {
+        this.hl -= tileFixed;
         var5++;
       } else if (this.hl < 0) {
-        this.hl += 4096;
+        this.hl += tileFixed;
         var5--;
       }
 
-      if (this.hm >= 4096) {
-        this.hm -= 4096;
+      if (this.hm >= tileFixed) {
+        this.hm -= tileFixed;
         var6++;
       } else if (this.hm < 0) {
-        this.hm += 4096;
+        this.hm += tileFixed;
         var6--;
       }
 
@@ -1248,9 +1594,9 @@ export class KratosController {
         if ((this.levelRenderer.getTileFlags(var1, var2) & 1) !== 0 && !this.hJ) {
           this.hM = 0;
           if ((!this.hy || stepA <= 0) && (this.hy || stepA >= 0)) {
-            this.ge = var1 * 16 + (this.gG >> 1);
+            this.ge = var1 * TILE_SIZE + (this.gG >> 1);
           } else {
-            this.ge = (var1 + 1) * 16 - (this.gG >> 1);
+            this.ge = (var1 + 1) * TILE_SIZE - (this.gG >> 1);
           }
         }
       }
@@ -1282,7 +1628,7 @@ export class KratosController {
     if (!this.hG) {
       if (this.hl < 0) {
         var5--;
-      } else if (this.hl > 16) {
+      } else if (this.hl > TILE_SIZE) {
         var5++;
       }
     }
@@ -1306,8 +1652,8 @@ export class KratosController {
 
     // 1. Checkpoint tile (flag 1024, lines 4079-4083)
     if ((this.levelRenderer.getTileFlags(var1, var2) & 1024) !== 0) {
-      this.gc = var1 * 16;
-      this.gd = var2 * 16;
+      this.gc = var1 * TILE_SIZE;
+      this.gd = var2 * TILE_SIZE;
       this.hz = this.hy;
     }
 
@@ -1340,7 +1686,7 @@ export class KratosController {
     let var17 = 0;
     this.hI = false;
 
-    for (let var24 = this.gH; var24 > 0; var24 -= 16) {
+    for (let var24 = this.gH; var24 > 0; var24 -= TILE_SIZE) {
       if (var2 < jd) {
         if (var2 - var17 < 0 || var2 - var17 >= jd) {
           this.hG = false;
@@ -1375,7 +1721,7 @@ export class KratosController {
                 const box = this.levelRenderer.pushBoxes[i];
                 if (box.eU === var1 + var30 && box.eV === var2 + 1) {
                   this.hJ = true;
-                  this.ge = var1 * 16 + (!this.hy ? this.hB : this.hC);
+                  this.ge = var1 * TILE_SIZE + (!this.hy ? this.hB : this.hC);
                   this.setState(21);
                   this.gh = i;
                 }
@@ -1398,7 +1744,7 @@ export class KratosController {
         // Ceiling hang drop-off when moving off flag 16 (`gu`, lines 4213-4217)
         if (
           this.gu &&
-          var24 - 16 <= 0 &&
+          var24 - TILE_SIZE <= 0 &&
           stepB === 0 &&
           (this.levelRenderer.getTileFlags(var1, var2 - var17) & 16) === 0
         ) {
@@ -1417,7 +1763,7 @@ export class KratosController {
 
     if (stepB >= 0) {
       var17 = this.hk;
-      if (this.hm < 2048) {
+      if (this.hm < (TILE_SIZE << 7)) {
         var17++;
       }
     } else {
@@ -1444,17 +1790,17 @@ export class KratosController {
         if ((this.levelRenderer.getTileFlags(var25, var2) & 1) === 0) {
           var34++;
         }
-        this.gf = (var2 + var34) * 16 + this.gH;
+        this.gf = (var2 + var34) * TILE_SIZE + this.gH;
       } else if (this.hE !== 40 && !this.gr) {
         this.setState(37);
-        this.gf = (var2 - var17) * 16 + this.gH;
+        this.gf = (var2 - var17) * TILE_SIZE + this.gH;
       }
 
       this.hN = 0;
       if (!this.hy) {
         var25++;
       }
-      this.ge = var25 * 16 + (this.hy ? -(this.gG >> 1) : this.gG >> 1);
+      this.ge = var25 * TILE_SIZE + (this.hy ? -(this.gG >> 1) : this.gG >> 1);
       this.hM = 0;
       this.hH = false;
       this.hG = false;
@@ -1475,7 +1821,7 @@ export class KratosController {
     }
 
     if (stepB !== 0) {
-      for (let var11 = this.gG; var11 > 0; var11 -= 16) {
+      for (let var11 = this.gG; var11 > 0; var11 -= TILE_SIZE) {
         if (var1 + var17 >= 0 && var1 + var17 < jc) {
           if (this.hH) {
             this.hH = (this.levelRenderer.getTileFlags(var1 + var17, var33) & 1) === 0;
@@ -1492,12 +1838,12 @@ export class KratosController {
                 !this.gt
               ) {
                 this.setState(120);
-                this.gf = (var9 + 1) * 16 + this.gH;
+                this.gf = (var9 + 1) * TILE_SIZE + this.gH;
                 this.hH = false;
                 this.hN = 0;
                 this.gD = true;
               } else if ((headFlags & 16) !== 0) {
-                this.gf = (var9 + 1) * 16 + this.gH;
+                this.gf = (var9 + 1) * TILE_SIZE + this.gH;
                 this.hH = false;
                 this.hN = 0;
                 this.setState(45);
@@ -1506,7 +1852,7 @@ export class KratosController {
           }
 
           if (!this.hH && stepB > 0 && !this.gu && this.hE !== 38) {
-            this.gf = var2 * 16;
+            this.gf = var2 * TILE_SIZE;
             this.hN = 0;
             this.hI = true;
             let var12 = var1;
@@ -1518,15 +1864,23 @@ export class KratosController {
               var12 = var1 - 1;
             }
 
-            if (
+            if (this.hn <= 0 && !this.isGrabOrSpecialHold() && this.hE !== 52 && this.hE !== 53) {
+              this.gC = true;
+              this.hn = 0;
+              this.setState(52);
+            } else if (
               (this.levelRenderer.getTileFlags(var12, var2) & 16384) !== 0 &&
               this.hF !== 48
             ) {
               this.setState(50);
             } else if (
+              !this.isGrabOrSpecialHold() &&
+              this.hE !== 76 &&
               this.hE !== 77 &&
               this.hE !== 95 &&
               this.hE !== 60 &&
+              this.hE !== 52 &&
+              this.hE !== 53 &&
               this.hF !== 120 &&
               this.hF !== 121 &&
               this.hF !== 48
@@ -1534,6 +1888,17 @@ export class KratosController {
               this.setState(27);
               if (this.hO >= 4) {
                 this.cameraController.triggerShake(200);
+              }
+            } else if (this.hE === 76) {
+              this.gC = true;
+              this.gz = true;
+            } else if (this.hE === 60 || this.hE === 77) {
+              this.gC = true;
+              this.gz = true;
+              this.cameraController?.triggerShake(200);
+              if (!this.playedSlamSfx) {
+                this.playedSlamSfx = true;
+                AudioManager.getInstance().playSfx("fanfare");
               }
             }
           }
@@ -1567,7 +1932,21 @@ export class KratosController {
       const climbFlags = this.levelRenderer.getTileFlags(climbCheckX, var33);
       if ((climbFlags & 8) === 0) {
         this.hH = false;
-        this.gf = (var33 + (stepB < 0 ? 1 : 0)) * 16 + (stepB < 0 ? this.gH : 0);
+        this.gf = (var33 + (stepB < 0 ? 1 : 0)) * TILE_SIZE + (stepB < 0 ? this.gH : 0);
+        if (
+          stepB < 0 &&
+          ((climbFlags & 1) === 0 ||
+            (this.levelRenderer.getTileFlags(climbCheckX, var33 - 1) & 1) === 0)
+        ) {
+          this.gy = false;
+          this.hN = 0;
+          this.hM = 0;
+          this.hG = false;
+          const ledgeEdgeX = this.hy ? climbCheckX : climbCheckX + 1;
+          this.ge = ledgeEdgeX * TILE_SIZE + (this.hy ? -(this.gG >> 1) : this.gG >> 1);
+          this.setState(38);
+          return;
+        }
         if (stepB >= 0 || (climbFlags & 1) !== 0) {
           if (this.hF === 34) {
             this.setState(26);
@@ -1585,14 +1964,14 @@ export class KratosController {
     // 7. Wall Snap & Ladder Mount (`flag 8`, lines 4383-4401)
     if (!this.hG && stepA !== 0 && !this.hI && this.hE !== 38 && !this.gr && !this.gt) {
       if (
-        (!this.hy || stepA <= 0 || this.hl << 8 <= 16 - (this.gG >> 1)) &&
+        (!this.hy || stepA <= 0 || this.hl << 8 <= TILE_SIZE - (this.gG >> 1)) &&
         (this.hy || stepA >= 0 || this.hl >> 8 >= this.gG >> 1)
       ) {
         if (
-          (!this.hy && stepA > 0 && this.hl << 8 > 16 - (this.gG >> 1)) ||
+          (!this.hy && stepA > 0 && this.hl << 8 > TILE_SIZE - (this.gG >> 1)) ||
           (this.hy && stepA < 0 && this.hl >> 8 < this.gG >> 1)
         ) {
-          this.ge = (climbCheckX + 1) * 16 - this.hC;
+          this.ge = (climbCheckX + 1) * TILE_SIZE - this.hC;
           this.hJ = true;
           if (
             (this.levelRenderer.getTileFlags(climbCheckX, var33 + (stepB > 0 ? -1 : 1)) & 8) !== 0 &&
@@ -1607,7 +1986,7 @@ export class KratosController {
           }
         }
       } else {
-        this.ge = climbCheckX * 16 - this.hB;
+        this.ge = climbCheckX * TILE_SIZE - this.hB;
         this.hJ = true;
         if (
           (this.levelRenderer.getTileFlags(climbCheckX, var33 + (stepB > 0 ? -1 : 1)) & 8) !== 0 &&

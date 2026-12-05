@@ -1,5 +1,5 @@
 import * as Phaser from "phaser";
-import { LEVEL_METADATA, PNG_PALETTE_VARIANTS } from "../constants";
+import { LEVEL_METADATA, PNG_PALETTE_VARIANTS, TILE_SIZE } from "../constants";
 import type {
   AnimBank,
   AssetManifest,
@@ -24,6 +24,7 @@ export class AssetRegistry {
   public animBanks: Map<number, AnimBank> = new Map();
   public levels: Map<number, LevelData> = new Map();
   public strings: Map<number, LocalizationTable> = new Map();
+  public palettes: Map<number, PaletteResource> = new Map();
   public firePalette!: PaletteResource;
   public menuTable!: MenuStateTable;
   public loadedTextureKeys: Set<string> = new Set();
@@ -120,6 +121,9 @@ export class AssetRegistry {
     }
 
     this.firePalette = scene.cache.json.get("pal_1053") as PaletteResource;
+    if (this.firePalette) {
+      this.palettes.set(1053, this.firePalette);
+    }
     this.menuTable = scene.cache.json.get("menu_1028") as MenuStateTable;
     this.strings.set(10240, scene.cache.json.get("strings_10240") as LocalizationTable);
 
@@ -190,7 +194,7 @@ export class AssetRegistry {
         const row = Math.floor(tileIdx / 8);
         const frameName = this.getTileFrameName(tileIdx);
         if (!tex.has(frameName)) {
-          tex.add(frameName, 0, col * 16, row * 16, 16, 16);
+          tex.add(frameName, 0, col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         }
       }
     }

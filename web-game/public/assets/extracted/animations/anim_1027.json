@@ -344,31 +344,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -376,31 +376,31 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 15,
-          "offset_x": -26,
-          "offset_y": -20,
+          "slice_index": 19,
+          "offset_x": -35,
+          "offset_y": -27,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 16,
-          "offset_x": -26,
-          "offset_y": -19,
+          "slice_index": 20,
+          "offset_x": -35,
+          "offset_y": -27,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 17,
-          "offset_x": -26,
-          "offset_y": -20,
+          "slice_index": 21,
+          "offset_x": -35,
+          "offset_y": -27,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -416,31 +416,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -448,55 +448,55 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -21,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 15,
-          "offset_x": -26,
-          "offset_y": -23,
+          "slice_index": 19,
+          "offset_x": -35,
+          "offset_y": -31,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 16,
-          "offset_x": -26,
-          "offset_y": -22,
+          "slice_index": 20,
+          "offset_x": -35,
+          "offset_y": -31,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 17,
-          "offset_x": -26,
-          "offset_y": -23,
+          "slice_index": 21,
+          "offset_x": -35,
+          "offset_y": -31,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -512,31 +512,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -544,31 +544,31 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 12,
-          "offset_x": -10,
-          "offset_y": -20,
+          "slice_index": 16,
+          "offset_x": -14,
+          "offset_y": -28,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 13,
-          "offset_x": -10,
-          "offset_y": -19,
+          "slice_index": 17,
+          "offset_x": -14,
+          "offset_y": -28,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 14,
-          "offset_x": -10,
-          "offset_y": -19,
+          "slice_index": 18,
+          "offset_x": -14,
+          "offset_y": -28,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -584,31 +584,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -616,55 +616,55 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -21,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 12,
-          "offset_x": -10,
-          "offset_y": -24,
+          "slice_index": 16,
+          "offset_x": -14,
+          "offset_y": -32,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 13,
-          "offset_x": -10,
-          "offset_y": -23,
+          "slice_index": 17,
+          "offset_x": -14,
+          "offset_y": -32,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 14,
-          "offset_x": -10,
-          "offset_y": -23,
+          "slice_index": 18,
+          "offset_x": -14,
+          "offset_y": -32,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -680,31 +680,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -712,31 +712,31 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 6,
-          "offset_x": 5,
-          "offset_y": -18,
+          "slice_index": 10,
+          "offset_x": 7,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 7,
-          "offset_x": 5,
-          "offset_y": -19,
+          "slice_index": 11,
+          "offset_x": 7,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 8,
-          "offset_x": 5,
-          "offset_y": -18,
+          "slice_index": 12,
+          "offset_x": 7,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -752,31 +752,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -784,55 +784,55 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -21,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 6,
-          "offset_x": 5,
-          "offset_y": -21,
+          "slice_index": 10,
+          "offset_x": 7,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 7,
-          "offset_x": 5,
-          "offset_y": -22,
+          "slice_index": 11,
+          "offset_x": 7,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 8,
-          "offset_x": 5,
-          "offset_y": -21,
+          "slice_index": 12,
+          "offset_x": 7,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -848,31 +848,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -880,31 +880,31 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 9,
-          "offset_x": 5,
-          "offset_y": -31,
+          "slice_index": 13,
+          "offset_x": 7,
+          "offset_y": -42,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 10,
-          "offset_x": 5,
-          "offset_y": -31,
+          "slice_index": 14,
+          "offset_x": 7,
+          "offset_y": -42,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 11,
-          "offset_x": 5,
-          "offset_y": -31,
+          "slice_index": 15,
+          "offset_x": 7,
+          "offset_y": -42,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -920,31 +920,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -952,55 +952,55 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -21,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 9,
-          "offset_x": 5,
-          "offset_y": -34,
+          "slice_index": 13,
+          "offset_x": 7,
+          "offset_y": -46,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 10,
-          "offset_x": 5,
-          "offset_y": -34,
+          "slice_index": 14,
+          "offset_x": 7,
+          "offset_y": -46,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 11,
-          "offset_x": 5,
-          "offset_y": -34,
+          "slice_index": 15,
+          "offset_x": 7,
+          "offset_y": -46,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1016,31 +1016,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1048,15 +1048,15 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 5,
-          "offset_x": -8,
-          "offset_y": -28,
+          "slice_index": 9,
+          "offset_x": -10,
+          "offset_y": -38,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1072,31 +1072,31 @@
         {
           "slice_index": 4,
           "offset_x": 1,
-          "offset_y": -18,
+          "offset_y": -25,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -11,
+          "offset_x": 5,
+          "offset_y": -15,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1104,39 +1104,39 @@
         {
           "slice_index": 0,
           "offset_x": 1,
-          "offset_y": -21,
+          "offset_y": -29,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 5,
-          "offset_x": -8,
-          "offset_y": -31,
+          "slice_index": 9,
+          "offset_x": -10,
+          "offset_y": -42,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 1,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 2,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
           "slice_index": 3,
-          "offset_x": 4,
-          "offset_y": -12,
+          "offset_x": 5,
+          "offset_y": -17,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1150,9 +1150,9 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 18,
-          "offset_x": -4,
-          "offset_y": -10,
+          "slice_index": 22,
+          "offset_x": -6,
+          "offset_y": -13,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1166,9 +1166,9 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 19,
-          "offset_x": -6,
-          "offset_y": -10,
+          "slice_index": 23,
+          "offset_x": -9,
+          "offset_y": -13,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1182,41 +1182,41 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 20,
-          "offset_x": -7,
+          "slice_index": 24,
+          "offset_x": -10,
+          "offset_y": -13,
+          "flip_flags": 0,
+          "flip_x": false,
+          "flip_y": false
+        },
+        {
+          "slice_index": 7,
+          "offset_x": -13,
+          "offset_y": -10,
+          "flip_flags": 2,
+          "flip_x": true,
+          "flip_y": false
+        },
+        {
+          "slice_index": 8,
+          "offset_x": -8,
+          "offset_y": -14,
+          "flip_flags": 1,
+          "flip_x": false,
+          "flip_y": true
+        },
+        {
+          "slice_index": 7,
+          "offset_x": -10,
           "offset_y": -10,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 22,
-          "offset_x": 7,
-          "offset_y": -3,
-          "flip_flags": 0,
-          "flip_x": false,
-          "flip_y": false
-        },
-        {
-          "slice_index": 23,
-          "offset_x": -1,
-          "offset_y": 6,
-          "flip_flags": 0,
-          "flip_x": false,
-          "flip_y": false
-        },
-        {
-          "slice_index": 22,
-          "offset_x": 5,
-          "offset_y": -3,
-          "flip_flags": 0,
-          "flip_x": false,
-          "flip_y": false
-        },
-        {
-          "slice_index": 23,
-          "offset_x": -1,
-          "offset_y": 9,
+          "slice_index": 8,
+          "offset_x": -9,
+          "offset_y": -13,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
@@ -1230,43 +1230,43 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 21,
-          "offset_x": -9,
+          "slice_index": 5,
+          "offset_x": -14,
           "offset_y": -10,
-          "flip_flags": 1,
-          "flip_x": false,
-          "flip_y": true
-        },
-        {
-          "slice_index": 24,
-          "offset_x": -11,
-          "offset_y": -3,
           "flip_flags": 2,
           "flip_x": true,
           "flip_y": false
         },
         {
+          "slice_index": 6,
+          "offset_x": -10,
+          "offset_y": -14,
+          "flip_flags": 1,
+          "flip_x": false,
+          "flip_y": true
+        },
+        {
           "slice_index": 25,
-          "offset_x": -1,
+          "offset_x": -14,
           "offset_y": -13,
-          "flip_flags": 2,
-          "flip_x": true,
+          "flip_flags": 0,
+          "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 24,
-          "offset_x": -12,
-          "offset_y": -3,
-          "flip_flags": 1,
+          "slice_index": 5,
+          "offset_x": -13,
+          "offset_y": -10,
+          "flip_flags": 0,
           "flip_x": false,
-          "flip_y": true
+          "flip_y": false
         },
         {
-          "slice_index": 25,
-          "offset_x": -1,
-          "offset_y": -10,
-          "flip_flags": 2,
-          "flip_x": true,
+          "slice_index": 6,
+          "offset_x": -10,
+          "offset_y": -13,
+          "flip_flags": 0,
+          "flip_x": false,
           "flip_y": false
         }
       ],
@@ -1278,43 +1278,43 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 20,
-          "offset_x": -8,
-          "offset_y": -10,
-          "flip_flags": 0,
-          "flip_x": false,
-          "flip_y": false
-        },
-        {
-          "slice_index": 22,
-          "offset_x": 6,
-          "offset_y": -3,
-          "flip_flags": 1,
-          "flip_x": false,
-          "flip_y": true
-        },
-        {
-          "slice_index": 23,
-          "offset_x": -1,
-          "offset_y": 6,
+          "slice_index": 24,
+          "offset_x": -12,
+          "offset_y": -13,
           "flip_flags": 2,
           "flip_x": true,
           "flip_y": false
         },
         {
-          "slice_index": 22,
-          "offset_x": 6,
-          "offset_y": -3,
+          "slice_index": 7,
+          "offset_x": -11,
+          "offset_y": -9,
           "flip_flags": 0,
           "flip_x": false,
           "flip_y": false
         },
         {
-          "slice_index": 23,
-          "offset_x": -1,
-          "offset_y": 9,
-          "flip_flags": 0,
-          "flip_x": false,
+          "slice_index": 8,
+          "offset_x": -10,
+          "offset_y": -14,
+          "flip_flags": 3,
+          "flip_x": true,
+          "flip_y": true
+        },
+        {
+          "slice_index": 7,
+          "offset_x": -12,
+          "offset_y": -11,
+          "flip_flags": 2,
+          "flip_x": true,
+          "flip_y": false
+        },
+        {
+          "slice_index": 8,
+          "offset_x": -11,
+          "offset_y": -13,
+          "flip_flags": 2,
+          "flip_x": true,
           "flip_y": false
         }
       ],
@@ -1326,11 +1326,11 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 19,
-          "offset_x": -8,
-          "offset_y": -10,
-          "flip_flags": 0,
-          "flip_x": false,
+          "slice_index": 23,
+          "offset_x": -11,
+          "offset_y": -13,
+          "flip_flags": 2,
+          "flip_x": true,
           "flip_y": false
         }
       ],
@@ -1342,11 +1342,11 @@
       "box_count": 0,
       "parts": [
         {
-          "slice_index": 18,
-          "offset_x": -5,
-          "offset_y": -10,
-          "flip_flags": 0,
-          "flip_x": false,
+          "slice_index": 22,
+          "offset_x": -7,
+          "offset_y": -13,
+          "flip_flags": 2,
+          "flip_x": true,
           "flip_y": false
         }
       ],

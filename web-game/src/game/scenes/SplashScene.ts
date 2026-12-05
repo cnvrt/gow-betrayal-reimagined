@@ -55,8 +55,17 @@ export class SplashScene extends Phaser.Scene {
     this.input.keyboard?.on("keydown-SPACE", () => {
       this.scene.start("MenuScene");
     });
+    this.input.keyboard?.on("keydown-ENTER", () => {
+      this.scene.start("MenuScene");
+    });
     this.input.on("pointerdown", () => {
       this.scene.start("MenuScene");
+    });
+
+    const busKeyUnsub = GameEvents.on<string>("EVENT_VIRTUAL_KEY" as any, (action: any) => {
+      if (action === "ACTION" || action === "PAUSE" || action === "WEAPON") {
+        this.scene.start("MenuScene");
+      }
     });
 
     this.cleanupBus = GameEvents.on<string>(EVENT_SELECT_SCENE, (targetScene) => {
@@ -64,17 +73,28 @@ export class SplashScene extends Phaser.Scene {
         this.scene.start(targetScene);
       }
     });
-    this.events.once("shutdown", () => this.cleanupBus?.());
+    this.events.once("shutdown", () => {
+      this.input.keyboard?.removeAllListeners();
+      this.input.removeAllListeners();
+      this.splashPlayer?.destroy();
+      this.cleanupBus?.();
+      busKeyUnsub();
+    });
   }
 
   update(_time: number, delta: number): void {
     const dt = Math.min(100, Math.max(40, delta));
     this.splashPlayer.update(dt);
     this.timerMs += delta;
-    if (this.timerMs > 2800) {
+    if (this.timerMs > 1800) {
       this.timerMs = 0;
-      this.currentLogoAnim = (this.currentLogoAnim + 1) % 2;
-      this.splashPlayer.setAnimation(this.currentLogoAnim, true);
+      if (this.currentLogoAnim === 0) {
+        this.currentLogoAnim = 1;
+        this.splashPlayer.setAnimation(1, true);
+      } else {
+        this.scene.start("MenuScene");
+        return;
+      }
     }
 
     const reg = AssetRegistry.get();

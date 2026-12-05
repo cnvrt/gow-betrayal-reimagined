@@ -7,7 +7,7 @@ import { SplashScene } from "./scenes/SplashScene";
 
 export function createPhaserGameConfig(parent: HTMLElement): Phaser.Types.Core.GameConfig {
   return {
-    type: Phaser.CANVAS,
+    type: Phaser.AUTO,
     parent,
     width: NATIVE_WIDTH,
     height: NATIVE_HEIGHT,

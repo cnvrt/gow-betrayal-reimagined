@@ -55,6 +55,9 @@ const KEY_CODE_TO_ACTION: Record<string, ActionCode> = {
   KeyQ: 27,
   // Power Up Menu (3)
   KeyE: 3,
+  KeyU: 3,
+  Digit3: 3,
+  Numpad3: 3,
   // Pause / Menu (29)
   Escape: 29,
   KeyP: 29,
@@ -105,7 +108,11 @@ export class InputManager {
 
         if (!this.heldKeys.has(ev.code)) {
           this.heldKeys.add(ev.code);
-          this.queuedPresses.push(action);
+          if (action === 8 || action === 1) {
+            this.queuedPresses.unshift(action);
+          } else {
+            this.queuedPresses.push(action);
+          }
         }
       };
 
@@ -136,7 +143,11 @@ export class InputManager {
         if (action) {
           if (!this.heldVirtual.has(action)) {
             this.heldVirtual.add(action);
-            this.queuedPresses.push(action);
+            if (action === 8 || action === 1) {
+              this.queuedPresses.unshift(action);
+            } else {
+              this.queuedPresses.push(action);
+            }
           }
         }
       }),
@@ -149,16 +160,19 @@ export class InputManager {
       GameEvents.on<string>(EVENT_VIRTUAL_KEY, (name) => {
         const action = VIRTUAL_NAME_TO_ACTION[name];
         if (action) {
-          this.queuedPresses.push(action);
+          if (action === 8 || action === 1) {
+            this.queuedPresses.unshift(action);
+          } else {
+            this.queuedPresses.push(action);
+          }
         }
       })
     );
   }
 
   /**
-   * Computes `this.s` and `this.t` for the current game tick using the exact priority order
-   * of `e.i()` and `e.j()` (`e.java` lines 550-630):
-   * Priority: `8 (Action) > 5 (Right) > 2 (Left) > 1 (Up) > 6 (Down) > 10/27 (Weapon) > 3 (Power) > 29 (Pause)`
+   * Computes `this.s` and `this.t` for the current game tick using the prioritized action order:
+   * Priority: `8 (Action) > 1 (Up) > 6 (Down) > 5 (Right) > 2 (Left) > 10/27 (Weapon) > 3 (Power) > 29 (Pause)`
    */
   public poll(): void {
     // 1. Single-frame press `s`
@@ -175,12 +189,13 @@ export class InputManager {
       if (act) activeActions.add(act);
     }
 
-    // Priority order from e.j() (lines 596-625)
+    // Priority order ensuring vertical movement (jump / climb 1, crouch 6) & attack (8)
+    // are not starved when holding horizontal direction (5, 2)
     if (activeActions.has(8)) this.t = 8;
-    else if (activeActions.has(5)) this.t = 5;
-    else if (activeActions.has(2)) this.t = 2;
     else if (activeActions.has(1)) this.t = 1;
     else if (activeActions.has(6)) this.t = 6;
+    else if (activeActions.has(5)) this.t = 5;
+    else if (activeActions.has(2)) this.t = 2;
     else if (activeActions.has(10)) this.t = 10;
     else if (activeActions.has(3)) this.t = 3;
     else if (activeActions.has(27)) this.t = 27;
@@ -198,12 +213,17 @@ export class InputManager {
         29: "PAUSE",
         3: "POWERUP",
       };
+      let heldMask = 0;
+      for (const act of activeActions) {
+        heldMask |= (1 << act);
+      }
+      const pressedMask = this.s !== 0 ? (1 << this.s) : 0;
       (window as any).__GOW_INPUT_STATE__ = {
         s: this.s,
         t: this.t,
-        heldMask: this.t,
-        pressedMask: this.s,
-        activeVirtualKeys: Array.from(this.heldVirtual).map((code) => reverse[code] || String(code)),
+        heldMask,
+        pressedMask,
+        activeVirtualKeys: Array.from(activeActions).map((code) => reverse[code] || String(code)),
       };
     }
   }

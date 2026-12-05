@@ -12,12 +12,12 @@
   {
     "res_id": 1025,
     "num_animations": 5,
-    "total_seq_frames": 16,
-    "num_composite_frames": 19,
-    "total_parts": 1425,
+    "total_seq_frames": 20,
+    "num_composite_frames": 20,
+    "total_parts": 3474,
     "total_boxes": 0,
-    "num_durations": 3,
-    "bytes_consumed": 6438
+    "num_durations": 2,
+    "bytes_consumed": 16350
   },
   {
     "res_id": 1026,
@@ -47,17 +47,17 @@
     "total_parts": 125,
     "total_boxes": 0,
     "num_durations": 2,
-    "bytes_consumed": 496
+    "bytes_consumed": 502
   },
   {
     "res_id": 2049,
     "num_animations": 40,
     "total_seq_frames": 135,
     "num_composite_frames": 63,
-    "total_parts": 2677,
+    "total_parts": 2670,
     "total_boxes": 0,
     "num_durations": 7,
-    "bytes_consumed": 9903
+    "bytes_consumed": 9904
   },
   {
     "res_id": 2050,
@@ -74,20 +74,20 @@
     "num_animations": 37,
     "total_seq_frames": 43,
     "num_composite_frames": 21,
-    "total_parts": 410,
+    "total_parts": 405,
     "total_boxes": 0,
     "num_durations": 2,
-    "bytes_consumed": 1630
+    "bytes_consumed": 1626
   },
   {
     "res_id": 3073,
     "num_animations": 235,
     "total_seq_frames": 238,
-    "num_composite_frames": 221,
-    "total_parts": 1313,
+    "num_composite_frames": 211,
+    "total_parts": 1201,
     "total_boxes": 0,
     "num_durations": 1,
-    "bytes_consumed": 6270
+    "bytes_consumed": 6040
   },
   {
     "res_id": 3074,
@@ -97,27 +97,27 @@
     "total_parts": 764,
     "total_boxes": 0,
     "num_durations": 6,
-    "bytes_consumed": 3590
+    "bytes_consumed": 3730
   },
   {
     "res_id": 4096,
     "num_animations": 28,
     "total_seq_frames": 245,
     "num_composite_frames": 189,
-    "total_parts": 3714,
+    "total_parts": 3712,
     "total_boxes": 336,
     "num_durations": 21,
-    "bytes_consumed": 15297
+    "bytes_consumed": 15290
   },
   {
     "res_id": 5120,
     "num_animations": 12,
-    "total_seq_frames": 20,
-    "num_composite_frames": 12,
-    "total_parts": 96,
+    "total_seq_frames": 29,
+    "num_composite_frames": 20,
+    "total_parts": 181,
     "total_boxes": 0,
-    "num_durations": 2,
-    "bytes_consumed": 449
+    "num_durations": 1,
+    "bytes_consumed": 777
   },
   {
     "res_id": 5121,
@@ -137,7 +137,7 @@
     "total_parts": 776,
     "total_boxes": 7,
     "num_durations": 8,
-    "bytes_consumed": 3186
+    "bytes_consumed": 3192
   },
   {
     "res_id": 6144,
@@ -147,57 +147,57 @@
     "total_parts": 32,
     "total_boxes": 0,
     "num_durations": 7,
-    "bytes_consumed": 368
+    "bytes_consumed": 372
   },
   {
     "res_id": 6145,
     "num_animations": 20,
     "total_seq_frames": 204,
     "num_composite_frames": 151,
-    "total_parts": 2449,
-    "total_boxes": 125,
+    "total_parts": 2447,
+    "total_boxes": 124,
     "num_durations": 18,
-    "bytes_consumed": 11252
+    "bytes_consumed": 11850
   },
   {
     "res_id": 7168,
     "num_animations": 32,
-    "total_seq_frames": 257,
-    "num_composite_frames": 142,
-    "total_parts": 1931,
+    "total_seq_frames": 258,
+    "num_composite_frames": 143,
+    "total_parts": 1948,
     "total_boxes": 0,
     "num_durations": 10,
-    "bytes_consumed": 7669
+    "bytes_consumed": 7834
   },
   {
     "res_id": 8192,
     "num_animations": 2,
     "total_seq_frames": 10,
     "num_composite_frames": 9,
-    "total_parts": 23,
+    "total_parts": 22,
     "total_boxes": 0,
-    "num_durations": 5,
-    "bytes_consumed": 151
+    "num_durations": 4,
+    "bytes_consumed": 147
   },
   {
     "res_id": 13312,
     "num_animations": 17,
     "total_seq_frames": 206,
     "num_composite_frames": 139,
-    "total_parts": 5256,
+    "total_parts": 5260,
     "total_boxes": 120,
     "num_durations": 20,
-    "bytes_consumed": 19077
+    "bytes_consumed": 19282
   },
   {
     "res_id": 14336,
     "num_animations": 18,
     "total_seq_frames": 165,
     "num_composite_frames": 107,
-    "total_parts": 2628,
+    "total_parts": 2625,
     "total_boxes": 109,
     "num_durations": 23,
-    "bytes_consumed": 10082
+    "bytes_consumed": 10223
   },
   {
     "res_id": 15360,
@@ -232,12 +232,12 @@
   {
     "res_id": 18432,
     "num_animations": 28,
-    "total_seq_frames": 176,
-    "num_composite_frames": 117,
-    "total_parts": 2499,
-    "total_boxes": 111,
+    "total_seq_frames": 174,
+    "num_composite_frames": 118,
+    "total_parts": 2514,
+    "total_boxes": 114,
     "num_durations": 16,
-    "bytes_consumed": 9802
+    "bytes_consumed": 9860
   },
   {
     "res_id": 28672,
@@ -247,6 +247,6 @@
     "total_parts": 15019,
     "total_boxes": 189,
     "num_durations": 31,
-    "bytes_consumed": 59675
+    "bytes_consumed": 59947
   }
 ]

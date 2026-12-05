@@ -33,7 +33,11 @@ export class OrbManager {
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
-    this.graphics = scene.add.graphics().setDepth(48);
+    this.graphics = scene.add.graphics().setDepth(52);
+  }
+
+  public getActiveOrbCount(): number {
+    return this.orbs.filter((o) => o.active).length;
   }
 
   public spawnOrb(
@@ -42,15 +46,15 @@ export class OrbManager {
     y: number,
     value: number,
     targetEnemyIdx: number = -1
-  ): void {
+  ): OrbParticle | null {
     if (this.orbs.length >= 20) {
       // Find oldest inactive orb or discard
       const inactive = this.orbs.find((o) => !o.active);
       if (inactive) {
         this.initOrb(inactive, type, x, y, value, targetEnemyIdx);
-        return;
+        return inactive;
       }
-      return;
+      return null;
     }
 
     const orb: OrbParticle = {
@@ -59,7 +63,7 @@ export class OrbManager {
       x,
       y,
       vx: (Math.random() * 2000 - 1000) | 0,
-      vy: -1500 - (Math.random() * 1500) | 0,
+      vy: -1500 - ((Math.random() * 1500) | 0),
       trailX: [x, x, x, x],
       trailY: [y, y, y, y],
       ageMs: 0,
@@ -67,6 +71,7 @@ export class OrbManager {
       targetEnemyIdx,
     };
     this.orbs.push(orb);
+    return orb;
   }
 
   private initOrb(
@@ -82,7 +87,7 @@ export class OrbManager {
     orb.x = x;
     orb.y = y;
     orb.vx = (Math.random() * 2000 - 1000) | 0;
-    orb.vy = -1500 - (Math.random() * 1500) | 0;
+    orb.vy = -1500 - ((Math.random() * 1500) | 0);
     orb.trailX = [x, x, x, x];
     orb.trailY = [y, y, y, y];
     orb.ageMs = 0;
@@ -91,10 +96,17 @@ export class OrbManager {
   }
 
   public spawnChestOrbs(type: number, x: number, y: number, totalValue: number): void {
-    const count = Math.min(8, Math.max(3, Math.floor(totalValue / 15)));
-    const perOrb = Math.max(1, Math.floor(totalValue / count));
+    const val = typeof totalValue === "number" && totalValue > 0 ? totalValue : 25;
+    const count = Math.min(8, Math.max(4, Math.floor(val / 25)));
+    const perOrb = Math.max(1, Math.floor(val / count));
     for (let i = 0; i < count; i++) {
-      this.spawnOrb(type, x + (Math.random() * 16 - 8), y - 10 - i * 3, perOrb);
+      const offsetX = (Math.random() * 16 - 8) | 0;
+      const offsetY = -(Math.random() * 8 + 4) | 0;
+      const orb = this.spawnOrb(type, x + offsetX, y + offsetY, perOrb);
+      if (orb) {
+        orb.vx = ((Math.random() - 0.5) * 3000) | 0;
+        orb.vy = -1800 - ((Math.random() * 1600) | 0);
+      }
     }
   }
 
@@ -173,20 +185,35 @@ export class OrbManager {
 
       // Render 4-point trailing orb
       let color = 0xff2222; // Red Orb (0)
-      if (orb.type === 1) color = 0x22ff44; // Green Health (1)
-      else if (orb.type === 2) color = 0x22aaff; // Blue Magic (2)
-      else if (orb.type === 3) color = 0xaa44ff; // Soul (3)
+      let headRadius = 2.5;
+      let coreRadius = 1;
+
+      if (orb.type === 1) {
+        color = 0x00ff44; // Bright Green Health (1)
+        headRadius = 3.5;
+        coreRadius = 1.5;
+      } else if (orb.type === 2) {
+        color = 0x22aaff; // Bright Blue Magic (2)
+        headRadius = 3.5;
+        coreRadius = 1.5;
+      } else if (orb.type === 3) {
+        color = 0xaa44ff; // Soul (3)
+        headRadius = 2.5;
+        coreRadius = 1;
+      }
 
       // Main head
       this.graphics.fillStyle(color, 0.95);
-      this.graphics.fillCircle(orb.x, orb.y, 2.5);
-      this.graphics.fillStyle(0xffffff, 0.8);
-      this.graphics.fillCircle(orb.x, orb.y, 1);
+      this.graphics.fillCircle(orb.x, orb.y, headRadius);
+      this.graphics.fillStyle(0xffffff, 0.85);
+      this.graphics.fillCircle(orb.x, orb.y, coreRadius);
 
       // Trail
       for (let t = 1; t < orb.trailX.length; t++) {
         const alpha = 0.6 - t * 0.15;
-        const radius = Math.max(1, 2.2 - t * 0.5);
+        const radius = (orb.type === 1 || orb.type === 2)
+          ? Math.max(1.2, 2.8 - t * 0.5)
+          : Math.max(1, 2.2 - t * 0.5);
         this.graphics.fillStyle(color, alpha);
         this.graphics.fillCircle(orb.trailX[t], orb.trailY[t], radius);
       }

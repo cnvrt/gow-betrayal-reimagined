@@ -46,7 +46,7 @@ export class BootScene extends Phaser.Scene {
 
     this.load.once("complete", () => {
       registry.initializeFromCache(this);
-      this.scene.start("PlayScene", { levelResId: 9217 });
+      this.scene.start("SplashScene");
     });
 
     this.load.start();

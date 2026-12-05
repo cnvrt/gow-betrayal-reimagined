@@ -1,9 +1,9 @@
-export const NATIVE_WIDTH = 176;
-export const NATIVE_HEIGHT = 208;
-export const TILE_SIZE = 16;
+export const NATIVE_WIDTH = 240;
+export const NATIVE_HEIGHT = 320;
+export const TILE_SIZE = 22;
 
-// Clamped delta-time bounds from e.java (40ms..100ms -> 10..25 FPS tick step)
-export const MIN_TICK_MS = 40;
+// Clamped delta-time bounds (1ms..100ms -> authentic variable frame rate delta clamping)
+export const MIN_TICK_MS = 1;
 export const MAX_TICK_MS = 100;
 
 // Level resource IDs (e.bJ + Arena 9216)

@@ -282,4 +282,6 @@ export interface DebugTelemetry {
   showCollisionGrid: boolean;
   showHud: boolean;
   showDebugOverlay: boolean;
+  enemiesSummary?: string;
+  doorsSummary?: string;
 }
