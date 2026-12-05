@@ -26,7 +26,13 @@ function copyRecursive(src, dest) {
 }
 
 if (!fs.existsSync(extractedSrc) || !fs.existsSync(manifestSrc)) {
-  console.error("Error: resource-analysis/extracted or asset_manifest.json not found.");
+  const committedManifest = path.join(publicAssetsDst, "asset_manifest.json");
+  const committedExtracted = path.join(publicAssetsDst, "extracted");
+  if (fs.existsSync(committedManifest) && fs.existsSync(committedExtracted)) {
+    console.log("[sync-assets] External resource-analysis/ not found; using committed public/assets/.");
+    process.exit(0);
+  }
+  console.error("Error: resource-analysis/extracted or asset_manifest.json not found, and no committed public/assets/ fallback exists.");
   process.exit(1);
 }
 
